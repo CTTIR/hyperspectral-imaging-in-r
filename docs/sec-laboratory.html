@@ -59,6 +59,12 @@
 <li><a class="" href="sec-ch-04-a-change-in-reference-during-acquisition.html"><span class="header-section-number">4</span> A change in reference during acquisition</a></li>
 <li><a class="" href="sec-ch-05-separating-specimens-before-selecting-bands.html"><span class="header-section-number">5</span> Separating specimens before selecting bands</a></li>
 <li><a class="" href="sec-ch-06-prediction-in-an-independent-acquisition-series.html"><span class="header-section-number">6</span> Prediction in an independent acquisition series</a></li>
+<li><a class="" href="sec-ch-07-cube-orientation.html"><span class="header-section-number">7</span> Orienting a spectral cube and recovering reflectance</a></li>
+<li><a class="" href="sec-ch-08-spectral-filter-width.html"><span class="header-section-number">8</span> Separating spectral structure from noise</a></li>
+<li><a class="" href="sec-ch-09-mixture-residual-map.html"><span class="header-section-number">9</span> Mapping mixtures and their residuals</a></li>
+<li><a class="" href="sec-ch-10-time-support-region.html"><span class="header-section-number">10</span> Observed time within an annotated region</a></li>
+<li><a class="" href="sec-ch-11-grouped-spectral-validation.html"><span class="header-section-number">11</span> Selecting a model within specimen groups</a></li>
+<li><a class="" href="sec-ch-12-new-series-drift.html"><span class="header-section-number">12</span> Quantifying drift after the model is fixed</a></li>
 <li><a class="" href="sec-resources.html">Tutorial index</a></li>
 <li><a class="" href="sec-colophon.html">Colophon</a></li>
 </ul>
@@ -85,7 +91,7 @@
 <div id="sec-packages" class="section level2 unnumbered">
 <h2>Packages<a class="anchor" aria-label="anchor" href="#sec-packages"><i class="fas fa-link"></i></a>
 </h2>
-<p>The reference calculations use base R. For all six additional examples, including the optional interactive figures, the following packages are used. See the <a href="https://cttir.r-universe.dev/">package catalogue</a> for availability. The <a href="https://github.com/CTTIR/hyperspectral-imaging-in-r/tree/main/labs">laboratory directory</a> records the package versions used for the examples.</p>
+<p>The reference calculations use base R. For the first six examples, including the optional interactive figures, the following packages are used. See the <a href="https://cttir.r-universe.dev/">package catalogue</a> for availability. The <a href="https://github.com/CTTIR/hyperspectral-imaging-in-r/tree/main/labs">laboratory directory</a> records the package versions used for the examples.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">pkgs</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"dplyr"</span>,</span>
 <span>          <span class="st">"ggplot2"</span>,</span>
@@ -104,6 +110,12 @@
 <h2>Data and interpretation<a class="anchor" aria-label="anchor" href="#sec-data"><i class="fas fa-link"></i></a>
 </h2>
 <p>The exercises use constructed data or examples supplied with the packages. Numerical agreement within an exercise demonstrates the stated calculation under its assumptions. An estimate of performance with new observations requires an independent comparison. Record the software versions with the results using <code><a href="https://rdrr.io/r/utils/sessionInfo.html">sessionInfo()</a></code>.</p>
+</div>
+<div id="sec-public" class="section level2 unnumbered">
+<h2>Public data in R<a class="anchor" aria-label="anchor" href="#sec-public"><i class="fas fa-link"></i></a>
+</h2>
+<p>The third part starts with an interactive reflectance map. Raman measurements illustrate the effects of smoothing and incomplete observation. Near infrared spectra provide an independent example of model selection, prediction and drift.</p>
+<p>Install hyperSpec, signal, nnls and pls from CRAN. Chapters 8 and 10 retrieve the same archived Raman data. The reference spectra in Chapter 9 and the drift added in Chapter 12 are simulated. The <a href="https://github.com/CTTIR/hyperspectral-imaging-in-r/blob/main/labs/versions.csv">version table</a> records the packages used in the calculations. Each chapter identifies the original data source and the changes made for the example.</p>
 </div>
 <div id="sec-sources" class="section level2 unnumbered">
 <h2>Sources<a class="anchor" aria-label="anchor" href="#sec-sources"><i class="fas fa-link"></i></a>
@@ -355,6 +367,7 @@ main .book-downloads--unified a {min-height:40px;box-sizing:border-box;}
 <li><a class="nav-link" href="#sec-calculations">The two calculations</a></li>
 <li><a class="nav-link" href="#sec-packages">Packages</a></li>
 <li><a class="nav-link" href="#sec-data">Data and interpretation</a></li>
+<li><a class="nav-link" href="#sec-public">Public data in R</a></li>
 <li><a class="nav-link" href="#sec-sources">Sources</a></li>
 </ul>
 

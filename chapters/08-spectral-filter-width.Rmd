@@ -1,0 +1,94 @@
+# Separating spectral structure from noise {#sec-ch-08-spectral-filter-width}
+
+<!-- page-provenance:start -->
+::: {.page-provenance}
+*R. Heller · Date: 2026-12-21 · Last changed: 2026-12-21*
+:::
+<!-- page-provenance:end -->
+
+An isolated high reading can be a narrow feature or an acquisition error. A filter that treats both alike may remove the very feature used to distinguish two spectra. We can examine this problem in a recorded Raman spectrum by adding an error at a known position. We retain the unaltered measurements so that the effect of this intervention can be checked separately.
+
+The spectral coordinate in this example is a Raman shift in reciprocal centimetres. The neighbouring values are four units apart. A window of nine observations spans eight intervals, or 32 reciprocal centimetres. The same number of observations has a different physical width after resampling.
+
+## A calculation by hand {#sec-ch-08-spectral-filter-width-calculation}
+
+Consider five observations on a quadratic curve. The intervals double towards the end of the series. Divide each change in signal by the distance between the corresponding positions. The last difference amounts to 132 units of signal. Its slope is 22 units per unit distance, twice the midpoint of the interval. This calculation gives a useful reference when checking a numerical derivative. A calculation per channel would give a different result.
+
+```r
+x <- c(0, 2, 4, 8, 14)
+y <- x^2
+out <- data.frame(Midpoint = head(x,-1) + diff(x)/2,
+                  Change = diff(y), Slope = diff(y)/diff(x))
+print(out)
+```
+
+| Midpoint | Change | Slope |
+| --- | --- | --- |
+| 1 | 4 | 2 |
+| 3 | 12 | 6 |
+| 6 | 48 | 12 |
+| 11 | 132 | 22 |
+
+```{=html}
+<div class="measurement" data-lab="8" data-section="C8"></div>
+```
+
+## Choosing the width of a spectral filter {#sec-ch-08-spectral-filter-width-measurement}
+
+Take spectrum 401 from the public map and add 450 units to its 150th reading. Compare every position with a running median of five observations. Here the threshold of 250 was chosen for the constructed error. Inspect any additional candidate against neighbouring spectra at the same shift before applying this rule elsewhere.
+
+Fit local quadratic polynomials with four different window widths. The R script uses the implementation in signal. The final column measures the standard deviation of adjacent slopes across the entire spectrum. It includes genuine bands and is therefore a measure of roughness with contributions from both signal and noise.
+
+```{=html}
+<p class="lab-links"><a href="labs/8/calculation.R" download>Calculation in R</a> · <a href="labs/8/example.R" download>Complete R script</a> · <a href="labs/8/observations.csv" download>Data</a> · <a href="labs/8/comparison.csv" download>Results</a> · <a href="labs/8/comparison.png" download>Figure</a></p>
+```
+
+```r
+library(hyperSpec)
+url <- paste0("https://raw.githubusercontent.com/r-hyperspec/hySpc.chondro/",
+              "252359d583ed482b8e741914ff1a589532a5c918/data/chondro.rda")
+file <- tempfile(fileext = ".rda")
+download.file(url, file, mode = "wb", quiet = TRUE)
+stopifnot(tools::md5sum(file) == "325099557f4545057958ec4e52764c4d")
+load(file)
+spectra <- chondro[[]]
+shift <- wl(chondro)
+stopifnot(all(diff(shift) == 4), nrow(spectra) == 875)
+
+z <- spectra[401, ]
+corrupt <- z
+corrupt[150] <- z[150] + 450
+candidate <- abs(corrupt - runmed(corrupt, 5)) > 250
+clean <- replace(corrupt, candidate, runmed(corrupt, 5)[candidate])
+windows <- c(5, 9, 17, 33)
+smooths <- sapply(windows, function(w) signal::sgolayfilt(clean, p = 2, n = w))
+deriv <- apply(smooths, 2, function(y) diff(y) / diff(shift))
+obs <- data.frame(shift, z, corrupt, clean, smooths)
+tab <- data.frame(Window = windows, Width = 4*(windows - 1),
+                  Peak = apply(smooths, 2, max),
+                  Roughness = apply(deriv, 2, sd))
+stopifnot(candidate[150])
+```
+
+| Window | Width | Peak | Roughness |
+| --- | --- | --- | --- |
+| 5 | 16 | 1043.7 | 8.928 |
+| 9 | 32 | 1021.5 | 7.823 |
+| 17 | 64 | 955.71 | 6.5167 |
+| 33 | 128 | 821.04 | 4.598 |
+
+![Measured spectrum with a deliberate spike and four local polynomial fits.](images/8.png){width=98%}
+
+The highest fitted value falls from about 1,044 to 821 as the window increases from five to 33 points. Over the same range the variability of the slopes falls by nearly one half. Neither number alone answers which window to use. If peak height enters a prediction, the loss of height matters at least as much as the reduction in roughness.
+
+## What changes with the assumption? {#sec-ch-08-spectral-filter-width-review}
+
+Run the calculation a second time without adding the spike. Overlay the two residual curves near the marked position. A difference confined to a narrow region supports the local correction in this particular spectrum. To choose a window for a predictive model, repeat the comparison inside each training sample and carry the selected width forward unchanged.
+
+The [companion tutorial](https://cttir.github.io/tutorials/tutorials/spectral-imaging/spectral-filter-width.html) includes the [full plotting commands](https://github.com/CTTIR/hyperspectral-imaging-in-r/blob/main/labs/8/example.R) and the numerical extract for this figure.
+
+## Data and software {#sec-ch-08-spectral-filter-width-data}
+
+A. Bonifacio and C. Beleites supplied the [chondro Raman data](https://r-hyperspec.github.io/hySpc.chondro/). The script retrieves [this specific release of the data file](https://github.com/r-hyperspec/hySpc.chondro/tree/252359d583ed482b8e741914ff1a589532a5c918). The [hyperSpec authors](https://r-hyperspec.github.io/hyperSpec/) preserve the spectral axis alongside the spatial coordinates.
+
+[Savitzky and Golay (1964)](https://doi.org/10.1021/ac60214a047) describe the polynomial filter. The [signal developers](https://cran.r-project.org/package=signal) implement the filter in R.

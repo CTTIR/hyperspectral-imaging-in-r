@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<title>Chapter 12 Quantifying drift after the model is fixed | Hyperspectral Imaging in R</title>
+<meta name="author" content="R. Heller">
+<meta name="description" content="R. Heller · Date: 2026-12-21 · Last changed: 2026-12-21  An instrument can reproduce the ordering of samples and still produce a biased measurement. In the preceding example we estimated octane...">
+<meta name="generator" content="bookdown 0.47 with bs4_book()">
+<meta property="og:title" content="Chapter 12 Quantifying drift after the model is fixed | Hyperspectral Imaging in R">
+<meta property="og:type" content="book">
+<meta property="og:url" content="https://cttir.github.io/hyperspectral-imaging-in-r/sec-ch-12-new-series-drift.html">
+<meta property="og:image" content="https://cttir.github.io/hyperspectral-imaging-in-r/images/cover-web.png">
+<meta property="og:description" content="R. Heller · Date: 2026-12-21 · Last changed: 2026-12-21  An instrument can reproduce the ordering of samples and still produce a biased measurement. In the preceding example we estimated octane...">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Chapter 12 Quantifying drift after the model is fixed | Hyperspectral Imaging in R">
+<meta name="twitter:description" content="R. Heller · Date: 2026-12-21 · Last changed: 2026-12-21  An instrument can reproduce the ordering of samples and still produce a biased measurement. In the preceding example we estimated octane...">
+<meta name="twitter:image" content="https://cttir.github.io/hyperspectral-imaging-in-r/images/cover-web.png">
+<!-- JS --><script src="style/vendor/clipboard.min.js"></script><script src="style/vendor/fuse.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
+<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><link href="libs/Inter-0.4.10/font.css" rel="stylesheet">
+<link href="libs/JetBrains_Mono-0.4.10/font.css" rel="stylesheet">
+<script src="libs/bs3compat-0.11.0/transition.js"></script><script src="libs/bs3compat-0.11.0/tabs.js"></script><script src="libs/bs3compat-0.11.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
+<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><link rel="stylesheet" href="style/font-awesome.min.css">
+<script defer src="style/measure.js"></script><script src="style/vendor/autocomplete.jquery.min.js"></script><script src="style/vendor/mark.min.js"></script><!-- CSS --><style type="text/css">
+
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  </style>
+<link rel="stylesheet" href="style/style.css">
+</head>
+<body data-spy="scroll" data-target="#toc">
+
+<div class="container-fluid">
+<div class="row">
+  <header class="col-sm-12 col-lg-3 sidebar sidebar-book"><a class="sr-only sr-only-focusable" href="#content">Skip to main content</a>
+
+    <div class="d-flex align-items-start justify-content-between">
+      <h1>
+        <a href="index.html" title="Image Calibration and Spectral Prediction">Hyperspectral Imaging in R</a>:
+        <small class="text-muted">Image Calibration and Spectral Prediction</small>
+      </h1>
+      <button class="btn btn-outline-primary d-lg-none ml-2 mt-1" type="button" data-toggle="collapse" data-target="#main-nav" aria-expanded="true" aria-controls="main-nav"><i class="fas fa-bars"></i><span class="sr-only">Show table of contents</span></button>
+    </div>
+
+    <div id="main-nav" class="collapse-lg">
+      <form role="search">
+        <input id="search" class="form-control" type="search" placeholder="Search" aria-label="Search">
+</form>
+
+      <nav aria-label="Table of contents"><h2>Table of contents</h2>
+        <ul class="book-toc list-unstyled">
+<li><a class="" href="index.html">Hyperspectral Imaging in R</a></li>
+<li><a class="" href="sec-00-impressum.html">Impressum</a></li>
+<li><a class="" href="sec-00-about-the-author.html">About the author</a></li>
+<li><a class="" href="sec-laboratory.html">Laboratory guide</a></li>
+<li><a class="" href="sec-ch-01-identifying-a-spectrum-in-an-image-cube.html"><span class="header-section-number">1</span> Identifying a spectrum in an image cube</a></li>
+<li><a class="" href="sec-ch-02-dark-and-white-reference-measurements.html"><span class="header-section-number">2</span> Dark and white reference measurements</a></li>
+<li><a class="" href="sec-ch-03-comparing-band-images-on-a-common-scale.html"><span class="header-section-number">3</span> Comparing band images on a common scale</a></li>
+<li><a class="" href="sec-ch-04-a-change-in-reference-during-acquisition.html"><span class="header-section-number">4</span> A change in reference during acquisition</a></li>
+<li><a class="" href="sec-ch-05-separating-specimens-before-selecting-bands.html"><span class="header-section-number">5</span> Separating specimens before selecting bands</a></li>
+<li><a class="" href="sec-ch-06-prediction-in-an-independent-acquisition-series.html"><span class="header-section-number">6</span> Prediction in an independent acquisition series</a></li>
+<li><a class="" href="sec-ch-07-cube-orientation.html"><span class="header-section-number">7</span> Orienting a spectral cube and recovering reflectance</a></li>
+<li><a class="" href="sec-ch-08-spectral-filter-width.html"><span class="header-section-number">8</span> Separating spectral structure from noise</a></li>
+<li><a class="" href="sec-ch-09-mixture-residual-map.html"><span class="header-section-number">9</span> Mapping mixtures and their residuals</a></li>
+<li><a class="" href="sec-ch-10-time-support-region.html"><span class="header-section-number">10</span> Observed time within an annotated region</a></li>
+<li><a class="" href="sec-ch-11-grouped-spectral-validation.html"><span class="header-section-number">11</span> Selecting a model within specimen groups</a></li>
+<li><a class="active" href="sec-ch-12-new-series-drift.html"><span class="header-section-number">12</span> Quantifying drift after the model is fixed</a></li>
+<li><a class="" href="sec-resources.html">Tutorial index</a></li>
+<li><a class="" href="sec-colophon.html">Colophon</a></li>
+</ul>
+
+        <div class="book-extra">
+          <p><a id="book-repo" href="https://github.com/CTTIR/hyperspectral-imaging-in-r">View book source <i class="fab fa-github"></i></a></p>
+        </div>
+      </nav>
+</div>
+  </header><main class="col-sm-12 col-md-9 col-lg-7" id="content"><div id="sec-ch-12-new-series-drift" class="section level1" number="12">
+<h1>
+<span class="header-section-number">12</span> Quantifying drift after the model is fixed<a class="anchor" aria-label="anchor" href="#sec-ch-12-new-series-drift"><i class="fas fa-link"></i></a>
+</h1><nav class="book-downloads book-downloads--unified" aria-label="Book downloads"><div class="book-download-group"><span class="book-download-label">Entire book</span><a href="hyperspectral-imaging-in-r.pdf" download aria-label="Download entire book as PDF" title="Download entire book as PDF"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 2H5v20h14V7z"/><path d="M14 2v6h5M8 13h8M8 17h6"/></svg><span>PDF</span></a><a href="hyperspectral-imaging-in-r.epub" download aria-label="Download entire book as EPUB" title="Download entire book as EPUB"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"/></svg><span>EPUB</span></a></div><div class="book-download-group"><span class="book-download-label">This chapter</span><a href="downloads/chapters/sec-ch-12-new-series-drift.pdf" download aria-label="Download this chapter as PDF" title="Download this chapter as PDF"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 2H5v20h14V7z"/><path d="M14 2v6h5M8 13h8M8 17h6"/></svg><span>PDF</span></a><a href="downloads/chapters/sec-ch-12-new-series-drift.epub" download aria-label="Download this chapter as EPUB" title="Download this chapter as EPUB"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 4h7a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H3zM21 4h-5a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h5z"/></svg><span>EPUB</span></a></div></nav>
+<!-- page-provenance:start -->
+<div class="page-provenance">
+<p><em>R. Heller · Date: 2026-12-21 · Last changed: 2026-12-21</em></p>
+</div>
+<!-- page-provenance:end -->
+<p>An instrument can reproduce the ordering of samples and still produce a biased measurement. In the preceding example we estimated octane from near infrared spectra. We now hold the fitted partial least squares coefficients fixed and add a smooth perturbation centred at 1210 nm to each assessment spectrum. The reference octane values remain unchanged.</p>
+<p>This is a sensitivity calculation using the same assessment set. The perturbation is constructed. Calling the five rows five independent validation studies would greatly overstate the evidence. A new measured series would need its own acquisition records and reference measurements.</p>
+<div id="sec-ch-12-new-series-drift-calculation" class="section level2" number="12.1">
+<h2>
+<span class="header-section-number">12.1</span> A calculation by hand<a class="anchor" aria-label="anchor" href="#sec-ch-12-new-series-drift-calculation"><i class="fas fa-link"></i></a>
+</h2>
+<p>Start with four errors whose mean is zero. Add the same constant to every observation. The mean signed error increases by that constant. Squaring the errors also adds a term proportional to the square of the constant. Since the initial mean is zero, the cross term vanishes after averaging. The root mean square error consequently changes even though the ranking is preserved.</p>
+<div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">e</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">.2</span>,<span class="fl">.1</span>,<span class="fl">.2</span>,<span class="op">-</span><span class="fl">.1</span><span class="op">)</span></span>
+<span><span class="va">out</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span>Offset <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0</span>,<span class="fl">.1</span>,<span class="fl">.2</span>,<span class="fl">.4</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">out</span><span class="op">$</span><span class="va">Bias</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html">sapply</a></span><span class="op">(</span><span class="va">out</span><span class="op">$</span><span class="va">Offset</span>, <span class="kw">function</span><span class="op">(</span><span class="va">z</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">e</span><span class="op">+</span><span class="va">z</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">out</span><span class="op">$</span><span class="va">RMSE</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html">sapply</a></span><span class="op">(</span><span class="va">out</span><span class="op">$</span><span class="va">Offset</span>, <span class="kw">function</span><span class="op">(</span><span class="va">z</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">sqrt</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="op">(</span><span class="va">e</span><span class="op">+</span><span class="va">z</span><span class="op">)</span><span class="op">^</span><span class="fl">2</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://r-hyperspec.github.io/hyperSpec/reference/show.html">print</a></span><span class="op">(</span><span class="va">out</span><span class="op">)</span></span></code></pre></div>
+<div class="inline-table"><table class="table table-sm">
+<thead><tr class="header">
+<th>Offset</th>
+<th>Bias</th>
+<th>RMSE</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td>0</td>
+<td>0.15811</td>
+</tr>
+<tr class="even">
+<td>0.1</td>
+<td>0.1</td>
+<td>0.18708</td>
+</tr>
+<tr class="odd">
+<td>0.2</td>
+<td>0.2</td>
+<td>0.25495</td>
+</tr>
+<tr class="even">
+<td>0.4</td>
+<td>0.4</td>
+<td>0.43012</td>
+</tr>
+</tbody>
+</table></div>
+<div class="measurement" data-lab="12" data-section="C12"></div>
+</div>
+<div id="sec-ch-12-new-series-drift-measurement" class="section level2" number="12.2">
+<h2>
+<span class="header-section-number">12.2</span> Drift in an independent series<a class="anchor" aria-label="anchor" href="#sec-ch-12-new-series-drift-measurement"><i class="fas fa-link"></i></a>
+</h2>
+<p>Reconstruct the original model and its allocation before applying an offset. In the script the offsets refer to the measured log inverse reflectance scale. Each column of the error matrix refers to the same 15 samples in the same order. The first column must agree with the unmodified predictions.</p>
+<p>For each bootstrap draw, sample 15 identifiers with replacement. Keep the same identifiers across offsets within that draw. The two limits are percentiles of the resampled mean signed errors. They describe variation over the retained samples conditional on the fitted model and the particular imposed shift.</p>
+<p class="lab-links"><a href="labs/12/calculation.R" download>Calculation in R</a> · <a href="labs/12/example.R" download>Complete R script</a> · <a href="labs/12/observations.csv" download>Data</a> · <a href="labs/12/comparison.csv" download>Results</a> · <a href="labs/12/comparison.png" download>Figure</a></p>
+<div class="sourceCode" id="cb25"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/data.html">data</a></span><span class="op">(</span><span class="va">gasoline</span>, package <span class="op">=</span> <span class="st">"pls"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">714</span><span class="op">)</span></span>
+<span><span class="va">id</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/rep.html">rep</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">60</span>, each <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span>
+<span><span class="va">x</span> <span class="op">&lt;-</span> <span class="va">gasoline</span><span class="op">$</span><span class="va">NIR</span><span class="op">[</span><span class="va">id</span>, <span class="op">]</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html">matrix</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">rnorm</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/length.html">length</a></span><span class="op">(</span><span class="va">id</span><span class="op">)</span><span class="op">*</span><span class="fl">401</span>, sd <span class="op">=</span> <span class="fl">.0002</span><span class="op">)</span>, nrow <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/length.html">length</a></span><span class="op">(</span><span class="va">id</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">y</span> <span class="op">&lt;-</span> <span class="va">gasoline</span><span class="op">$</span><span class="va">octane</span><span class="op">[</span><span class="va">id</span><span class="op">]</span></span>
+<span><span class="va">fold</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/rep.html">rep</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sample.html">sample</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/rep.html">rep</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">5</span>, length.out <span class="op">=</span> <span class="fl">45</span><span class="op">)</span><span class="op">)</span>, each <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span>
+<span><span class="va">development</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/which.html">which</a></span><span class="op">(</span><span class="va">id</span> <span class="op">&lt;=</span> <span class="fl">45</span><span class="op">)</span></span>
+<span><span class="va">test</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/which.html">which</a></span><span class="op">(</span><span class="va">id</span> <span class="op">&gt;</span> <span class="fl">45</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/stopifnot.html">stopifnot</a></span><span class="op">(</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/length.html">length</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sets.html">intersect</a></span><span class="op">(</span><span class="va">id</span><span class="op">[</span><span class="va">test</span><span class="op">]</span>, <span class="va">id</span><span class="op">[</span><span class="va">development</span><span class="op">]</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">i</span><span class="op">)</span> <span class="fu">pls</span><span class="fu">::</span><span class="fu"><a href="https://khliland.github.io/pls/reference/mvr.html">plsr</a></span><span class="op">(</span><span class="va">y</span> <span class="op">~</span> <span class="va">X</span>, data <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>y <span class="op">=</span> <span class="va">y</span><span class="op">[</span><span class="va">i</span><span class="op">]</span>, X <span class="op">=</span> <span class="va">x</span><span class="op">[</span><span class="va">i</span>, <span class="op">]</span><span class="op">)</span>,</span>
+<span>                              ncomp <span class="op">=</span> <span class="fl">6</span>, method <span class="op">=</span> <span class="st">"simpls"</span><span class="op">)</span></span>
+<span><span class="va">loss</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html">matrix</a></span><span class="op">(</span><span class="cn">NA_real_</span>, <span class="fl">45</span>, <span class="fl">6</span><span class="op">)</span></span>
+<span><span class="kw">for</span> <span class="op">(</span><span class="va">f</span> <span class="kw">in</span> <span class="fl">1</span><span class="op">:</span><span class="fl">5</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">a</span> <span class="op">&lt;-</span> <span class="va">development</span><span class="op">[</span><span class="va">fold</span> <span class="op">!=</span> <span class="va">f</span><span class="op">]</span></span>
+<span>  <span class="va">b</span> <span class="op">&lt;-</span> <span class="va">development</span><span class="op">[</span><span class="va">fold</span> <span class="op">==</span> <span class="va">f</span><span class="op">]</span></span>
+<span>  <span class="va">z</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/predict.html">predict</a></span><span class="op">(</span><span class="fu">fit</span><span class="op">(</span><span class="va">a</span><span class="op">)</span>, newdata <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>X <span class="op">=</span> <span class="va">x</span><span class="op">[</span><span class="va">b</span>, <span class="op">]</span><span class="op">)</span>, ncomp <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">6</span><span class="op">)</span><span class="op">[</span>,<span class="fl">1</span>,<span class="op">]</span></span>
+<span>  <span class="va">err</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/rowsum.html">rowsum</a></span><span class="op">(</span><span class="va">z</span> <span class="op">-</span> <span class="va">y</span><span class="op">[</span><span class="va">b</span><span class="op">]</span>, <span class="va">id</span><span class="op">[</span><span class="va">b</span><span class="op">]</span><span class="op">)</span> <span class="op">/</span> <span class="fl">3</span></span>
+<span>  <span class="va">loss</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/sort.html">sort</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/unique.html">unique</a></span><span class="op">(</span><span class="va">id</span><span class="op">[</span><span class="va">b</span><span class="op">]</span><span class="op">)</span><span class="op">)</span>, <span class="op">]</span> <span class="op">&lt;-</span> <span class="va">err</span><span class="op">^</span><span class="fl">2</span></span>
+<span><span class="op">}</span></span>
+<span><span class="va">k</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/which.min.html">which.min</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/colSums.html">colMeans</a></span><span class="op">(</span><span class="va">loss</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">model</span> <span class="op">&lt;-</span> <span class="fu">fit</span><span class="op">(</span><span class="va">development</span><span class="op">)</span></span>
+<span><span class="va">estimate</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">X</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">z</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/predict.html">predict</a></span><span class="op">(</span><span class="va">model</span>, newdata <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>X <span class="op">=</span> <span class="va">X</span><span class="op">)</span>, ncomp <span class="op">=</span> <span class="va">k</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/drop.html">drop</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/rowsum.html">rowsum</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/matrix.html">matrix</a></span><span class="op">(</span><span class="va">z</span>, ncol <span class="op">=</span> <span class="fl">1</span><span class="op">)</span>, <span class="va">id</span><span class="op">[</span><span class="va">test</span><span class="op">]</span><span class="op">)</span> <span class="op">/</span> <span class="fl">3</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span><span class="va">target</span> <span class="op">&lt;-</span> <span class="va">gasoline</span><span class="op">$</span><span class="va">octane</span><span class="op">[</span><span class="fl">46</span><span class="op">:</span><span class="fl">60</span><span class="op">]</span></span>
+<span><span class="va">pred</span> <span class="op">&lt;-</span> <span class="fu">estimate</span><span class="op">(</span><span class="va">x</span><span class="op">[</span><span class="va">test</span>, <span class="op">]</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">wave</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq</a></span><span class="op">(</span><span class="fl">900</span>,<span class="fl">1700</span>,<span class="fl">2</span><span class="op">)</span></span>
+<span><span class="va">delta</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0</span>,<span class="fl">.003</span>,<span class="fl">.006</span>,<span class="fl">.012</span>,<span class="fl">.024</span><span class="op">)</span></span>
+<span><span class="va">pattern</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html">exp</a></span><span class="op">(</span><span class="op">-</span><span class="op">(</span><span class="op">(</span><span class="va">wave</span> <span class="op">-</span> <span class="fl">1210</span><span class="op">)</span><span class="op">/</span><span class="fl">25</span><span class="op">)</span><span class="op">^</span><span class="fl">2</span><span class="op">)</span></span>
+<span><span class="va">errors</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html">sapply</a></span><span class="op">(</span><span class="va">delta</span>, <span class="kw">function</span><span class="op">(</span><span class="va">d</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="fu">estimate</span><span class="op">(</span><span class="fu"><a href="https://r-hyperspec.github.io/hyperSpec/reference/sweep.html">sweep</a></span><span class="op">(</span><span class="va">x</span><span class="op">[</span><span class="va">test</span>, <span class="op">]</span>, <span class="fl">2</span>, <span class="va">d</span><span class="op">*</span><span class="va">pattern</span>, <span class="st">"+"</span><span class="op">)</span><span class="op">)</span> <span class="op">-</span> <span class="va">target</span></span>
+<span><span class="op">}</span><span class="op">)</span></span>
+<span><span class="va">obs</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span>Sample <span class="op">=</span> <span class="fl">46</span><span class="op">:</span><span class="fl">60</span>, <span class="va">errors</span><span class="op">)</span></span>
+<span><span class="va">indices</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html">replicate</a></span><span class="op">(</span><span class="fl">1000</span>, <span class="fu"><a href="https://rdrr.io/r/base/sample.html">sample.int</a></span><span class="op">(</span><span class="fl">15</span>, <span class="fl">15</span>, replace <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">bounds</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://r-hyperspec.github.io/hyperSpec/reference/apply.html">apply</a></span><span class="op">(</span><span class="va">errors</span>, <span class="fl">2</span>, <span class="kw">function</span><span class="op">(</span><span class="va">e</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/stats/quantile.html">quantile</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/colSums.html">colMeans</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/matrix.html">matrix</a></span><span class="op">(</span><span class="va">e</span><span class="op">[</span><span class="va">indices</span><span class="op">]</span>, <span class="fl">15</span><span class="op">)</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">.025</span>,<span class="fl">.975</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="op">}</span><span class="op">)</span></span>
+<span><span class="va">tab</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span>Offset <span class="op">=</span> <span class="va">delta</span>, Bias <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/colSums.html">colMeans</a></span><span class="op">(</span><span class="va">errors</span><span class="op">)</span>,</span>
+<span>                  Low <span class="op">=</span> <span class="va">bounds</span><span class="op">[</span><span class="fl">1</span>, <span class="op">]</span>, High <span class="op">=</span> <span class="va">bounds</span><span class="op">[</span><span class="fl">2</span>, <span class="op">]</span>,</span>
+<span>                  RMSE <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">sqrt</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/colSums.html">colMeans</a></span><span class="op">(</span><span class="va">errors</span><span class="op">^</span><span class="fl">2</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/stopifnot.html">stopifnot</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Logic.html">isTRUE</a></span><span class="op">(</span><span class="fu"><a href="https://r-hyperspec.github.io/hyperSpec/reference/Comparison.html">all.equal</a></span><span class="op">(</span><span class="va">errors</span><span class="op">[</span>,<span class="fl">1</span><span class="op">]</span>, <span class="va">pred</span><span class="op">-</span><span class="va">target</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<div class="inline-table"><table class="table table-sm">
+<thead><tr class="header">
+<th>Offset</th>
+<th>Bias</th>
+<th>Low</th>
+<th>High</th>
+<th>RMSE</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td>-0.064162</td>
+<td>-0.21096</td>
+<td>0.082433</td>
+<td>0.30034</td>
+</tr>
+<tr class="even">
+<td>0.003</td>
+<td>-0.27351</td>
+<td>-0.42031</td>
+<td>-0.12692</td>
+<td>0.40112</td>
+</tr>
+<tr class="odd">
+<td>0.006</td>
+<td>-0.48286</td>
+<td>-0.62966</td>
+<td>-0.33627</td>
+<td>0.56501</td>
+</tr>
+<tr class="even">
+<td>0.012</td>
+<td>-0.90156</td>
+<td>-1.0484</td>
+<td>-0.75497</td>
+<td>0.9481</td>
+</tr>
+<tr class="odd">
+<td>0.024</td>
+<td>-1.739</td>
+<td>-1.8858</td>
+<td>-1.5924</td>
+<td>1.7635</td>
+</tr>
+</tbody>
+</table></div>
+<div class="float">
+<img src="images/12.png" style="width:98.0%" alt="Sample errors at five imposed offsets and bootstrap limits for mean bias."><div class="figcaption">Sample errors at five imposed offsets and bootstrap limits for mean bias.</div>
+</div>
+<p>At the largest offset the mean error falls to about minus 1.74 octane units. In the map blue indicates a negative deviation and orange a positive one. The common range on either side of zero lets us compare the rows directly. A uniform blue shift is consistent with the direction of the imposed change. The horizontal pattern also shows which samples already had a relatively large deviation at baseline.</p>
+</div>
+<div id="sec-ch-12-new-series-drift-review" class="section level2" number="12.3">
+<h2>
+<span class="header-section-number">12.3</span> What changes with the assumption?<a class="anchor" aria-label="anchor" href="#sec-ch-12-new-series-drift-review"><i class="fas fa-link"></i></a>
+</h2>
+<p>Move the centre from 1210 to 1600 nm while retaining the amplitude and width. A different response identifies a region to investigate in a reference scan. It does not identify a defective component of the instrument. Retain the original predictions, the shift parameters and the sample allocation with the exported table. An adjustment learned from these outcomes would require further independent assessment.</p>
+<p>The <a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/new-series-drift.html">companion tutorial</a> includes the <a href="https://github.com/CTTIR/hyperspectral-imaging-in-r/blob/main/labs/12/example.R">full plotting commands</a> and the numerical extract for this figure.</p>
+</div>
+<div id="sec-ch-12-new-series-drift-data" class="section level2" number="12.4">
+<h2>
+<span class="header-section-number">12.4</span> Data and software<a class="anchor" aria-label="anchor" href="#sec-ch-12-new-series-drift-data"><i class="fas fa-link"></i></a>
+</h2>
+<p>J. H. Kalivas (1997), Two Data Sets of Near Infrared Spectra, Chemometrics and Intelligent Laboratory Systems 37, 255–259. K. H. Liland, B. H. Mevik and R. Wehrens provide the <a href="https://search.r-project.org/CRAN/refmans/pls/html/gasoline.html">gasoline data</a> and the <a href="https://doi.org/10.32614/CRAN.package.pls">pls implementation</a>.</p>
+
+</div>
+</div>
+<button hidden type="button" id="mode-switch" aria-label="Colour mode"></button>
+<style>
+.cttir-mode-button,.cttir-mode-panel button {
+  font: 500 16px/1.35 system-ui,sans-serif !important;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  column-gap: 6px;
+  color: inherit;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  box-sizing: border-box;
+  text-indent: 0;
+  white-space: nowrap;
+}
+.cttir-mode-button {flex-shrink: 0;vertical-align: middle;align-self: center;}
+.cttir-mode-button svg,.cttir-mode-panel svg {
+  display:block;position:static; flex:0 0 20px;width:20px;height:20px;
+  max-width:none;margin:0;color:inherit;
+}
+.cttir-mode-button::after {
+  content: "";border: 4px solid transparent;border-top-color: currentColor;
+  margin-top: 5px;
+}
+.cttir-mode-panel {
+  font-size: 16px;
+  border:1px solid #8797a8;
+  color:#212121;
+  background:#fafafa;
+  position:fixed;
+  margin:0;
+  z-index:10001;
+  border-radius:8px;
+  box-shadow:0 4px 16px #0e233221;
+}
+.cttir-mode-panel {width:164px;max-width:95vw;max-height:92vh;overflow:auto;padding:4px;}
+.cttir-mode-panel[hidden] {display:none!important;}
+.cttir-mode-panel[data-scheme=dark] {
+  background:#212121;color:#fafafa;
+}
+.cttir-mode-panel button {
+  width:100%;justify-content:flex-start;column-gap:10px;padding:8px 12px;
+}
+.cttir-mode-panel button:hover,.cttir-mode-button:hover {box-shadow:inset 0 0 0 2px #7896b3;}
+.cttir-mode-panel button[aria-pressed=true] {color:white;background:#155eab;}
+.cttir-mode-panel button[aria-pressed=true]::after {content:"✓";margin-left:auto;}
+.cttir-mode-button:focus-visible,.cttir-mode-panel button:focus-visible {outline:2px solid currentColor;outline-offset:-3px;}
+.cttir-mode-ready .quarto-color-scheme-toggle,.cttir-mode-ready #dark-mode-toggle {display:none!important;}
+@media print {.cttir-mode-panel,.cttir-mode-button {display:none!important;}}
+/* Keep the series link and display controls in the reading layout. */
+.cttir-book-tools {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:.5rem;
+  margin:0 0 .85rem;
+  padding:0 0 .4rem;
+  border-bottom:1px solid #8797a861;
+  font:600 15px/1.3 system-ui,sans-serif;
+}
+.cttir-book-tools a {
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  gap:.45rem;
+  text-decoration:none;
+  border:0;
+}
+.cttir-book-tools a:hover {text-decoration:underline;}
+.cttir-book-tools .cttir-mode-button {
+  position:static;
+  border:1px solid #8797a880;
+  background:transparent;
+}
+.cttir-book-tools a svg {height:20px;width:20px;flex:none;}
+main img.cover,main img.quarto-cover-image {
+  width:clamp(150px,33%,210px);
+  height:auto;
+  margin:0 0 1.15rem 1.45rem;
+  box-shadow:0 5px 16px #0e23322b;
+  border-radius:3px;
+}
+main h1,main h2 {text-wrap:balance;}
+main .book-downloads--unified {font-variant-numeric:tabular-nums;}
+main .book-downloads--unified .book-download-group {flex-wrap:nowrap;}
+main .book-downloads--unified a {min-height:40px;box-sizing:border-box;}
+@media (max-width:767px) {
+  .cttir-book-tools {margin:0 0 .6rem;}
+  header.sidebar-book {padding-bottom:.65rem;}
+  header.sidebar-book h1 {line-height:1.26;}
+  main img.cover,main img.quarto-cover-image {
+    float:none!important;display:block;margin:.5rem auto 1.3rem!important;width:min(56%,178px);
+  }
+  main h1 {font-size:clamp(1.65rem,6.4vw,2rem);line-height:1.19;}
+  main .book-downloads--unified {padding:.6rem!important;gap:.45rem!important;}
+  main .book-downloads--unified .book-download-group {display:flex;gap:.4rem;width:100%;}
+  main .book-downloads--unified .book-download-label {min-width:0;flex:1;margin:0;}
+}
+@media (max-width:374px) {
+  main .book-downloads--unified a {padding:5px 7px;}
+  main .book-downloads--unified a svg {display:none;}
+}
+@media print {.cttir-book-tools {display:none!important;}}
+</style>
+<script>
+(() => {
+  function prepare() {
+    if (document.querySelector('.cttir-mode-button')) return;
+    const quarto = document.querySelector('.quarto-color-scheme-toggle');
+    const original = quarto || document.querySelector('#mode-switch,#dark-mode-toggle,#lightswitch');
+    if (!original) return;
+    const os = window.matchMedia('(prefers-color-scheme: dark)');
+    const label = {light:'Light', dark:'Dark', auto:'Auto'};
+    const glyphs = {
+      light:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>',
+      dark:'<path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/>',
+      auto:'<circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/>'
+    };
+    const icon = key => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+glyphs[key]+'</svg>';
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'cttir-mode-button';
+    toggle.id = 'dropdown-lightswitch';
+    toggle.setAttribute('aria-expanded','false');
+    toggle.setAttribute('aria-controls','cttir-mode-panel');
+    const panel = document.createElement('div');
+    panel.className = panel.id = 'cttir-mode-panel';
+    panel.hidden = true;
+    panel.setAttribute('role','group');
+    panel.setAttribute('aria-label','Colour mode');
+    const rail = document.querySelector('header.sidebar-book') || document.querySelector('main');
+    const tools = document.createElement('div');
+    tools.className = 'cttir-book-tools';
+    const library = document.createElement('a');
+    library.href = 'https://cttir.github.io/website/books/';
+    library.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 3h4v18H3zM9 3h4v18H9zM15 5l4-1 3 16-4 1z"/></svg>CTTIR Books';
+    tools.append(library, toggle);
+    if (rail) {
+      const skip = rail.querySelector('.sr-only-focusable');
+      if (skip) skip.after(tools);
+      else rail.prepend(tools);
+    } else original.before(tools);
+    original.hidden = true;
+    document.body.append(panel);
+    document.documentElement.classList.add('cttir-mode-ready');
+    let mode = 'auto';
+    try {
+      const value = localStorage.getItem('theme');
+      if (Object.hasOwn(label,value)) mode = value;
+    } catch (_) {}
+    function apply() {
+      const scheme = mode === 'auto' ? (os.matches ? 'dark' : 'light') : mode;
+      if (quarto) {
+        const dark = document.body.classList.contains('quarto-dark');
+        if ((scheme === 'dark') !== dark && window.quartoToggleColorScheme) {
+          try { window.quartoToggleColorScheme(); } catch (_) {}
+        }
+      } else if (original.id === 'dark-mode-toggle') {
+        document.body.classList.remove('colorscheme-auto','colorscheme-dark','colorscheme-light');
+        document.body.classList.add('colorscheme-'+scheme);
+      } else document.documentElement.dataset.theme = scheme;
+      toggle.title = 'Colour mode, '+label[mode];
+      toggle.setAttribute('aria-label',toggle.title);
+      toggle.innerHTML = icon(mode);
+      panel.dataset.scheme = toggle.dataset.scheme = scheme;
+      for (const option of panel.children) {
+        const on = option.dataset.bsThemeValue === mode;
+        option.setAttribute('aria-pressed',String(on));
+        option.classList.toggle('active',on);
+      }
+    }
+    function close(focus) {
+      panel.hidden = true;
+      toggle.setAttribute('aria-expanded','false');
+      if (focus) toggle.focus({preventScroll:true});
+    }
+    for (const key of Object.keys(label)) {
+      const item = document.createElement('button');
+      item.type = 'button';
+      item.dataset.bsThemeValue = key;
+      item.innerHTML = icon(key)+label[key];
+      item.onclick = () => {
+        mode = key;
+        try { localStorage.setItem('theme',key); } catch (_) {}
+        close(true);
+        apply();
+      };
+      panel.append(item);
+    }
+    function place() {
+      if (panel.hidden) return;
+      const r = toggle.getBoundingClientRect();
+      panel.style.left = Math.max(6,Math.min(innerWidth-panel.offsetWidth-6,r.right-panel.offsetWidth))+'px';
+      panel.style.top = Math.max(6,r.bottom+panel.offsetHeight+12 > innerHeight ?
+        r.top-panel.offsetHeight-4 : r.bottom+4)+'px';
+    }
+    toggle.onclick = e => {
+      e.stopPropagation();
+      if (!panel.hidden) return close(true);
+      panel.hidden = false;
+      toggle.setAttribute('aria-expanded','true');
+      place();
+      panel.querySelector('.active').focus({preventScroll:true});
+    };
+    panel.onkeydown = e => {
+      if (e.key === 'Escape') { e.preventDefault(); close(true); }
+      if (e.key === 'Tab') close(true);
+      if (['ArrowDown','ArrowUp'].includes(e.key)) {
+        e.preventDefault();
+        const i = Array.from(panel.children).indexOf(document.activeElement);
+        panel.children[(i+(e.key==='ArrowDown'?1:2))%3].focus();
+      }
+    };
+    document.addEventListener('pointerdown', e => {
+      if (!panel.hidden && !panel.contains(e.target) && !toggle.contains(e.target)) close(false);
+    });
+    window.addEventListener('resize',place);
+    document.addEventListener('scroll', () => { if (!panel.hidden) close(false); }, true);
+    os.addEventListener('change',()=> { if(mode==='auto') apply(); });
+    apply();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',prepare);
+  else prepare();
+})();
+</script><!-- Footer attribution --><div class="bookdown-attribution">
+  This book was built by the <a href="https://bookdown.org/"><strong>bookdown</strong></a> R package.
+</div>
+
+<nav aria-label="Publication information" class="publication-links"><p><a href="https://cttir.github.io/hyperspectral-imaging-in-r/sec-00-impressum.html">Book imprint</a> · <a href="https://cttir.github.io/website/impressum/">Legal notice (German)</a> · <a href="https://cttir.github.io/website/datenschutz/">Privacy policy (German)</a> · <a href="https://cttir.github.io/hyperspectral-imaging-in-r/sec-00-impressum.html#vg-wort">VG WORT and privacy</a></p></nav><div class="chapter-nav">
+<div class="prev"><a href="sec-ch-11-grouped-spectral-validation.html"><span class="header-section-number">11</span> Selecting a model within specimen groups</a></div>
+<div class="next"><a href="sec-resources.html">Tutorial index</a></div>
+</div></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
+    <nav id="toc" data-toggle="toc" aria-label="On this page"><h2>On this page</h2>
+      <ul class="nav navbar-nav">
+<li><a class="nav-link" href="#sec-ch-12-new-series-drift"><span class="header-section-number">12</span> Quantifying drift after the model is fixed</a></li>
+<li><a class="nav-link" href="#sec-ch-12-new-series-drift-calculation"><span class="header-section-number">12.1</span> A calculation by hand</a></li>
+<li><a class="nav-link" href="#sec-ch-12-new-series-drift-measurement"><span class="header-section-number">12.2</span> Drift in an independent series</a></li>
+<li><a class="nav-link" href="#sec-ch-12-new-series-drift-review"><span class="header-section-number">12.3</span> What changes with the assumption?</a></li>
+<li><a class="nav-link" href="#sec-ch-12-new-series-drift-data"><span class="header-section-number">12.4</span> Data and software</a></li>
+</ul>
+
+      <div class="book-extra">
+        <ul class="list-unstyled">
+<li><a id="book-source" href="https://github.com/CTTIR/hyperspectral-imaging-in-r/blob/main/chapters/12-new-series-drift.Rmd">View source <i class="fab fa-github"></i></a></li>
+          <li><a id="book-edit" href="https://github.com/CTTIR/hyperspectral-imaging-in-r/edit/main/chapters/12-new-series-drift.Rmd">Edit this page <i class="fab fa-github"></i></a></li>
+        </ul>
+</div>
+    </nav>
+</div>
+
+</div>
+</div> <!-- .container -->
+
+<footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>"<strong>Hyperspectral Imaging in R</strong>: Image Calibration and Spectral Prediction" was written by R. Heller. It was last built on 2026-12-21.</p>
+  </div>
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>
+  </div>
+
+</div></div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,101 @@
+# Mapping mixtures and their residuals {#sec-ch-09-mixture-residual-map}
+
+<!-- page-provenance:start -->
+::: {.page-provenance}
+*R. Heller · Date: 2026-12-21 · Last changed: 2026-12-21*
+:::
+<!-- page-provenance:end -->
+
+A component map can look plausible over the entire field even when a band is poorly represented. Suppose that a pixel is described by a weighted sum of three spectra. The coefficient of each reference answers how strongly it contributes to the fitted curve. The remaining difference between observed and fitted intensities is available at every wavelength. It deserves its own map.
+
+We return to the artificial field used for calibration. Since the three reference curves are known here, we can change one band in a small area without changing the reference library. The alteration is large relative to detector noise but confined to a single wavelength.
+
+## A calculation by hand {#sec-ch-09-mixture-residual-map-calculation}
+
+Use the two columns in the small matrix as reference spectra. At the third band both references have intensity 0.4. Any mixture with weights summing to one must therefore give 0.4 at that band. Our observation is 0.55. Ordinary least squares distributes some of the discrepancy across the first two bands. Check the last residual and add the two coefficients. This calculation also shows why the sum of coefficients should be reported.
+
+```r
+A <- rbind(c(.8,.2), c(.2,.8), c(.4,.4))
+y <- c(.65,.35,.55)
+fit <- qr.solve(A, y)
+out <- data.frame(Band = 1:3, Signal = y, Fitted = drop(A %*% fit))
+out$Residual <- out$Signal - out$Fitted
+print(out)
+```
+
+| Band | Signal | Fitted | Residual |
+| --- | --- | --- | --- |
+| 1 | 0.65 | 0.69545 | -0.045455 |
+| 2 | 0.35 | 0.39545 | -0.045455 |
+| 3 | 0.55 | 0.43636 | 0.11364 |
+
+```{=html}
+<div class="measurement" data-lab="9" data-section="C9"></div>
+```
+
+## A residual map for a spectral mixture {#sec-ch-09-mixture-residual-map-measurement}
+
+Keep every second position along each axis. That leaves an 88 by 88 grid. We add 0.22 to the reading at the eighteenth band, corresponding to 590 nm, inside a circle with a known centre. At each position fit nonnegative coefficients using the Lawson and Hanson algorithm implemented in nnls. Retain the fitted sum and the square root of the mean squared residual over 31 bands.
+
+The three upper and lower left panels use a common zero to one scale for coefficients. The fourth panel has its own limits. Read the ranges above the panels before interpreting a change in colour.
+
+```{=html}
+<p class="lab-links"><a href="labs/9/calculation.R" download>Calculation in R</a> · <a href="labs/9/example.R" download>Complete R script</a> · <a href="labs/9/observations.csv" download>Data</a> · <a href="labs/9/comparison.csv" download>Results</a> · <a href="labs/9/comparison.png" download>Figure</a></p>
+```
+
+```r
+set.seed(41)
+axis <- seq(-1, 1, length.out = 176)
+xy <- expand.grid(x = axis, y = axis)
+u <- with(xy, x + .21 * sin(5*y + sin(x*6)) + .07 * cos(y*14))
+v <- with(xy, y + .17 * cos(5*x - cos(4*y)) + .06 * sin(x*19))
+r <- sqrt(u^2 + v^2)
+a <- atan2(v, u)
+s <- sin(34*r + 4*sin(5*a + r*13) + 1.1*cos(70*r))
+parts <- cbind(exp(1.7*s), exp(2*cos(7*a + 16*r)), exp(2*sin(12*u - 9*v)))
+parts <- parts / rowSums(parts)
+wave <- seq(420, 720, 10)
+ref <- sapply(c(460, 550, 660), function(w) .06 + .78*exp(-((wave-w)/41)^2))
+truth <- parts %*% t(ref)
+dark <- rep(26, length(wave))
+white <- 810 - (wave - 570)^2 / 160
+raw <- round(sweep(sweep(truth, 2, white-dark, "*"), 2, dark, "+") +
+             matrix(rnorm(length(truth), sd = 3), nrow(truth)))
+as_cube <- function(x) array(x, c(176, 176, length(wave)))
+input <- hyperspectR::hsi_cube(as_cube(raw), wave)
+field <- function(x) as_cube(rep(x, each = nrow(xy)))
+cal <- hyperspectR::hs_calibrate(input, dark = field(dark), white = field(white))
+m <- matrix(cal$data, ncol = length(wave))
+
+grid <- which(seq_len(nrow(m)) %% 2 == 1 & rep(1:176, each = 176) %% 2 == 1)
+observed <- m[grid, ]
+patch <- with(xy[grid, ], (x - .35)^2 + (y + .24)^2 < .055)
+observed[patch, 18] <- observed[patch, 18] + .22
+coef <- t(apply(observed, 1, function(y) nnls::nnls(ref, y)$x))
+res <- sqrt(rowMeans((observed - coef %*% t(ref))^2))
+obs <- data.frame(xy[grid, ], patch, coef, residual = res)
+tab <- aggregate(cbind(RMSE = res, Total = rowSums(coef)),
+                 list(Patch = as.integer(patch)), mean)
+stopifnot(tab$RMSE[2] > tab$RMSE[1])
+```
+
+| Patch | RMSE | Total |
+| --- | --- | --- |
+| 0 | 0.0038908 | 1 |
+| 1 | 0.039005 | 1.0198 |
+
+![Three nonnegative coefficient maps and an error map locating an altered circular area.](images/9.png){width=98%}
+
+The root mean square residual averaged across altered pixels is about 0.039. Elsewhere the mean is close to 0.0039. The coefficient sum inside the circle rises only to about 1.02. Rescaling those weights to percentages would make their sums identical and hide one of the indications that the reference curves are incomplete.
+
+## What changes with the assumption? {#sec-ch-09-mixture-residual-map-review}
+
+Remove band 18 from both the observation matrix and the reference matrix. The local excess should largely disappear. A defect with a similar appearance in acquired images could also arise from misregistration, an omitted reference or a change in illumination. Inspect the signed residual spectrum inside and outside the area before assigning a cause.
+
+The [companion tutorial](https://cttir.github.io/tutorials/tutorials/spectral-imaging/mixture-residual-map.html) includes the [full plotting commands](https://github.com/CTTIR/hyperspectral-imaging-in-r/blob/main/labs/9/example.R) and the numerical extract for this figure.
+
+## Data and software {#sec-ch-09-mixture-residual-map-data}
+
+[hyperspectR · R. Heller and contributors](https://github.com/CTTIR/hyperspectR/tree/379bb2efe67c9640c68f40a4ec9d4f4477a00a7f) provide the package interface used here.
+
+The [nnls implementation by Katharine M. Mullen and Ivo H. M. van Stokkum](https://cran.r-project.org/package=nnls) provides the nonnegative least squares algorithm of Lawson and Hanson.

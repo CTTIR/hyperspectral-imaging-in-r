@@ -8,7 +8,7 @@ documentclass: book
 classoption: [oneside, openany]
 github-repo: "CTTIR/hyperspectral-imaging-in-r"
 url: https://cttir.github.io/hyperspectral-imaging-in-r/
-description: "Image Calibration and Spectral Prediction. Six worked examples with data, code and independent checks."
+description: "Image Calibration and Spectral Prediction. Twelve worked examples with data, code and independent checks."
 cover-image: "images/cover.png"
 ---
 
@@ -22,13 +22,17 @@ cover-image: "images/cover.png"
 
 <a href="https://cttir.github.io/hyperspectral-imaging-in-r/sec-resources.html" aria-label="Browse tutorials for Hyperspectral Imaging in R"><img src="images/cover-web.png" width="188" align="right" alt="Hyperspectral Imaging in R cover" class="cover" /></a> A ratio of 0.50 increased to 0.60 between two assessments of a spectrum. The signal recorded for the specimen had remained unchanged. In this example the difference could be attributed to the white reference used in the second calculation.
 
-The HyperLoom examples follow the order of the wavelengths, the allocation of reference measurements and the separation of spectra from different specimens. In the last chapter, a series acquired under changed conditions is retained for an independent assessment of the model.
+The HyperLoom examples follow the order of the wavelengths, the allocation of reference measurements and the separation of spectra from different specimens. In Chapter 6, a series acquired under changed conditions is retained for an independent assessment of the model.
+
+The third part starts with an interactive reflectance map. Raman measurements illustrate the effects of smoothing and incomplete observation. Near infrared spectra provide an independent example of model selection, prediction and drift. [Start Part III](https://cttir.github.io/hyperspectral-imaging-in-r/sec-ch-07-cube-orientation.html).
 
 ## How to use this book {#sec-reading .unnumbered}
 
 Each chapter begins with a calculation that can be repeated in a new R session. A second example examines the corresponding result in a larger dataset or with a different measurement procedure. Its table, figure and script refer to the same observations. The exercise at the end of the chapter can be answered independently of the packages.
 
-The [laboratory guide](#sec-laboratory) lists the software and data sources. The [tutorial index](#sec-resources) links to the 260 related examples in the CTTIR collection.
+The [laboratory guide](#sec-laboratory) lists the software and data sources. The [tutorial index](#sec-resources) links to the 266 related examples in the CTTIR collection.
+
+The third part starts with an interactive reflectance map. Raman measurements illustrate the effects of smoothing and incomplete observation. Near infrared spectra provide an independent example of model selection, prediction and drift.
 
 ## Chapters {#sec-overview .unnumbered}
 

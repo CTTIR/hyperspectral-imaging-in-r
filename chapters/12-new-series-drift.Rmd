@@ -1,0 +1,112 @@
+# Quantifying drift after the model is fixed {#sec-ch-12-new-series-drift}
+
+<!-- page-provenance:start -->
+::: {.page-provenance}
+*R. Heller · Date: 2026-12-21 · Last changed: 2026-12-21*
+:::
+<!-- page-provenance:end -->
+
+An instrument can reproduce the ordering of samples and still produce a biased measurement. In the preceding example we estimated octane from near infrared spectra. We now hold the fitted partial least squares coefficients fixed and add a smooth perturbation centred at 1210 nm to each assessment spectrum. The reference octane values remain unchanged.
+
+This is a sensitivity calculation using the same assessment set. The perturbation is constructed. Calling the five rows five independent validation studies would greatly overstate the evidence. A new measured series would need its own acquisition records and reference measurements.
+
+## A calculation by hand {#sec-ch-12-new-series-drift-calculation}
+
+Start with four errors whose mean is zero. Add the same constant to every observation. The mean signed error increases by that constant. Squaring the errors also adds a term proportional to the square of the constant. Since the initial mean is zero, the cross term vanishes after averaging. The root mean square error consequently changes even though the ranking is preserved.
+
+```r
+e <- c(-.2,.1,.2,-.1)
+out <- data.frame(Offset = c(0,.1,.2,.4))
+out$Bias <- sapply(out$Offset, function(z) mean(e+z))
+out$RMSE <- sapply(out$Offset, function(z) sqrt(mean((e+z)^2)))
+print(out)
+```
+
+| Offset | Bias | RMSE |
+| --- | --- | --- |
+| 0 | 0 | 0.15811 |
+| 0.1 | 0.1 | 0.18708 |
+| 0.2 | 0.2 | 0.25495 |
+| 0.4 | 0.4 | 0.43012 |
+
+```{=html}
+<div class="measurement" data-lab="12" data-section="C12"></div>
+```
+
+## Drift in an independent series {#sec-ch-12-new-series-drift-measurement}
+
+Reconstruct the original model and its allocation before applying an offset. In the script the offsets refer to the measured log inverse reflectance scale. Each column of the error matrix refers to the same 15 samples in the same order. The first column must agree with the unmodified predictions.
+
+For each bootstrap draw, sample 15 identifiers with replacement. Keep the same identifiers across offsets within that draw. The two limits are percentiles of the resampled mean signed errors. They describe variation over the retained samples conditional on the fitted model and the particular imposed shift.
+
+```{=html}
+<p class="lab-links"><a href="labs/12/calculation.R" download>Calculation in R</a> · <a href="labs/12/example.R" download>Complete R script</a> · <a href="labs/12/observations.csv" download>Data</a> · <a href="labs/12/comparison.csv" download>Results</a> · <a href="labs/12/comparison.png" download>Figure</a></p>
+```
+
+```r
+data(gasoline, package = "pls")
+set.seed(714)
+id <- rep(1:60, each = 3)
+x <- gasoline$NIR[id, ] + matrix(rnorm(length(id)*401, sd = .0002), nrow = length(id))
+y <- gasoline$octane[id]
+fold <- rep(sample(rep(1:5, length.out = 45)), each = 3)
+development <- which(id <= 45)
+test <- which(id > 45)
+stopifnot(!length(intersect(id[test], id[development])))
+fit <- function(i) pls::plsr(y ~ X, data = list(y = y[i], X = x[i, ]),
+                              ncomp = 6, method = "simpls")
+loss <- matrix(NA_real_, 45, 6)
+for (f in 1:5) {
+  a <- development[fold != f]
+  b <- development[fold == f]
+  z <- predict(fit(a), newdata = list(X = x[b, ]), ncomp = 1:6)[,1,]
+  err <- rowsum(z - y[b], id[b]) / 3
+  loss[sort(unique(id[b])), ] <- err^2
+}
+k <- which.min(colMeans(loss))
+model <- fit(development)
+estimate <- function(X) {
+  z <- predict(model, newdata = list(X = X), ncomp = k)
+  drop(rowsum(matrix(z, ncol = 1), id[test]) / 3)
+}
+target <- gasoline$octane[46:60]
+pred <- estimate(x[test, ])
+
+wave <- seq(900,1700,2)
+delta <- c(0,.003,.006,.012,.024)
+pattern <- exp(-((wave - 1210)/25)^2)
+errors <- sapply(delta, function(d) {
+  estimate(sweep(x[test, ], 2, d*pattern, "+")) - target
+})
+obs <- data.frame(Sample = 46:60, errors)
+indices <- replicate(1000, sample.int(15, 15, replace = TRUE))
+bounds <- apply(errors, 2, function(e) {
+  quantile(colMeans(matrix(e[indices], 15)), c(.025,.975))
+})
+tab <- data.frame(Offset = delta, Bias = colMeans(errors),
+                  Low = bounds[1, ], High = bounds[2, ],
+                  RMSE = sqrt(colMeans(errors^2)))
+stopifnot(isTRUE(all.equal(errors[,1], pred-target)))
+```
+
+| Offset | Bias | Low | High | RMSE |
+| --- | --- | --- | --- | --- |
+| 0 | -0.064162 | -0.21096 | 0.082433 | 0.30034 |
+| 0.003 | -0.27351 | -0.42031 | -0.12692 | 0.40112 |
+| 0.006 | -0.48286 | -0.62966 | -0.33627 | 0.56501 |
+| 0.012 | -0.90156 | -1.0484 | -0.75497 | 0.9481 |
+| 0.024 | -1.739 | -1.8858 | -1.5924 | 1.7635 |
+
+![Sample errors at five imposed offsets and bootstrap limits for mean bias.](images/12.png){width=98%}
+
+At the largest offset the mean error falls to about minus 1.74 octane units. In the map blue indicates a negative deviation and orange a positive one. The common range on either side of zero lets us compare the rows directly. A uniform blue shift is consistent with the direction of the imposed change. The horizontal pattern also shows which samples already had a relatively large deviation at baseline.
+
+## What changes with the assumption? {#sec-ch-12-new-series-drift-review}
+
+Move the centre from 1210 to 1600 nm while retaining the amplitude and width. A different response identifies a region to investigate in a reference scan. It does not identify a defective component of the instrument. Retain the original predictions, the shift parameters and the sample allocation with the exported table. An adjustment learned from these outcomes would require further independent assessment.
+
+The [companion tutorial](https://cttir.github.io/tutorials/tutorials/spectral-imaging/new-series-drift.html) includes the [full plotting commands](https://github.com/CTTIR/hyperspectral-imaging-in-r/blob/main/labs/12/example.R) and the numerical extract for this figure.
+
+## Data and software {#sec-ch-12-new-series-drift-data}
+
+J. H. Kalivas (1997), Two Data Sets of Near Infrared Spectra, Chemometrics and Intelligent Laboratory Systems 37, 255–259. K. H. Liland, B. H. Mevik and R. Wehrens provide the [gasoline data](https://search.r-project.org/CRAN/refmans/pls/html/gasoline.html) and the [pls implementation](https://doi.org/10.32614/CRAN.package.pls).

@@ -1,0 +1,6 @@
+e <- c(-.2,.1,.2,-.1)
+out <- data.frame(Offset = c(0,.1,.2,.4))
+out$Bias <- sapply(out$Offset, function(z) mean(e+z))
+out$RMSE <- sapply(out$Offset, function(z) sqrt(mean((e+z)^2)))
+print(out)
+write.csv(out, "calculation.csv", row.names = FALSE)

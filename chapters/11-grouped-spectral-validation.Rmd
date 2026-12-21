@@ -1,0 +1,100 @@
+# Selecting a model within specimen groups {#sec-ch-11-grouped-spectral-validation}
+
+<!-- page-provenance:start -->
+::: {.page-provenance}
+*R. Heller · Date: 2026-12-21 · Last changed: 2026-12-21*
+:::
+<!-- page-provenance:end -->
+
+The public gasoline data comprise 60 samples with an octane measurement and 401 near infrared readings. The wavelengths extend from 900 to 1700 nm at intervals of two nanometres. We generate three noisy copies per sample. A randomly selected row can now be almost identical to a row used for fitting. The number of independent samples remains 60.
+
+We reserve the last 15 sample identifiers for assessment. The split by order gives a reproducible exercise. It provides no guarantee about how a new instrument or a different population of samples will behave. We use the same split in the following examination of drift.
+
+## A calculation by hand {#sec-ch-11-grouped-spectral-validation-calculation}
+
+Three specimens supply two, one and three readings. Their errors are one, two and three respectively. Averaging over all six rows gives 13 divided by six. Giving equal weight to the three specimen means gives two. Decide which prediction is intended before comparing algorithms. In this example the reported value for a sample will be the average of its three predictions.
+
+```r
+id <- c(1,1,2,3,3,3)
+e <- c(1,1,2,3,3,3)
+out <- data.frame(Specimen = 1:3, Rows = as.numeric(table(id)),
+                  Error = as.numeric(tapply(e,id,mean)))
+out$Weight <- out$Rows / length(e)
+print(out)
+```
+
+| Specimen | Rows | Error | Weight |
+| --- | --- | --- | --- |
+| 1 | 2 | 1 | 0.33333 |
+| 2 | 1 | 2 | 0.16667 |
+| 3 | 3 | 3 | 0.5 |
+
+```{=html}
+<div class="measurement" data-lab="11" data-section="C11"></div>
+```
+
+## Keeping repeated spectra together in validation {#sec-ch-11-grouped-spectral-validation-measurement}
+
+Assign the 45 development samples to five folds. A single assignment is repeated for all three measurements of each sample. Fit partial least squares on four folds at a time. For each of the six candidate model sizes, average the prediction errors for each omitted sample before squaring them. This order of operations corresponds to an average of three predictions on a future specimen.
+
+Select the smallest observed validation loss and fit the corresponding model to all development samples. The mean octane value of the development sample gives a second prediction rule. Both rules have access to the same training outcomes.
+
+```{=html}
+<p class="lab-links"><a href="labs/11/calculation.R" download>Calculation in R</a> · <a href="labs/11/example.R" download>Complete R script</a> · <a href="labs/11/observations.csv" download>Data</a> · <a href="labs/11/comparison.csv" download>Results</a> · <a href="labs/11/comparison.png" download>Figure</a></p>
+```
+
+```r
+data(gasoline, package = "pls")
+set.seed(714)
+id <- rep(1:60, each = 3)
+x <- gasoline$NIR[id, ] + matrix(rnorm(length(id)*401, sd = .0002), nrow = length(id))
+y <- gasoline$octane[id]
+fold <- rep(sample(rep(1:5, length.out = 45)), each = 3)
+development <- which(id <= 45)
+test <- which(id > 45)
+stopifnot(!length(intersect(id[test], id[development])))
+fit <- function(i) pls::plsr(y ~ X, data = list(y = y[i], X = x[i, ]),
+                              ncomp = 6, method = "simpls")
+loss <- matrix(NA_real_, 45, 6)
+for (f in 1:5) {
+  a <- development[fold != f]
+  b <- development[fold == f]
+  z <- predict(fit(a), newdata = list(X = x[b, ]), ncomp = 1:6)[,1,]
+  err <- rowsum(z - y[b], id[b]) / 3
+  loss[sort(unique(id[b])), ] <- err^2
+}
+k <- which.min(colMeans(loss))
+model <- fit(development)
+estimate <- function(X) {
+  z <- predict(model, newdata = list(X = X), ncomp = k)
+  drop(rowsum(matrix(z, ncol = 1), id[test]) / 3)
+}
+target <- gasoline$octane[46:60]
+pred <- estimate(x[test, ])
+
+base <- mean(y[development])
+obs <- data.frame(Sample = 46:60, target, pred, base)
+tab <- data.frame(Model = c("Training mean", "PLS"),
+                  RMSE = sqrt(c(mean((base-target)^2), mean((pred-target)^2))),
+                  Bias = c(mean(base-target), mean(pred-target)))
+print(k)
+```
+
+| Model | RMSE | Bias |
+| --- | --- | --- |
+| Training mean | 1.4785 | -0.35889 |
+| PLS | 0.30034 | -0.064162 |
+
+![Training fold errors by component count and predictions for fifteen held-out samples.](images/11.png){width=98%}
+
+The selected model contains six components. On the 15 retained samples its root mean square error is about 0.30 octane units. The constant rule gives about 1.48. The negative mean signed error indicates that predictions are slightly lower than the measurements on average. A point close to the identity line can still have an error that matters for a particular application.
+
+## What changes with the assumption? {#sec-ch-11-grouped-spectral-validation-review}
+
+Six components also form the upper end of our search. Increasing this limit after viewing the assessment results would bring those outcomes into model development. Set a wider range in advance for a new experiment or use a further outer validation loop. Keep the sample identifiers with the exported predictions so the allocation can be reconstructed.
+
+The [companion tutorial](https://cttir.github.io/tutorials/tutorials/spectral-imaging/grouped-spectral-validation.html) includes the [full plotting commands](https://github.com/CTTIR/hyperspectral-imaging-in-r/blob/main/labs/11/example.R) and the numerical extract for this figure.
+
+## Data and software {#sec-ch-11-grouped-spectral-validation-data}
+
+J. H. Kalivas (1997), Two Data Sets of Near Infrared Spectra, Chemometrics and Intelligent Laboratory Systems 37, 255–259. K. H. Liland, B. H. Mevik and R. Wehrens provide the [gasoline data](https://search.r-project.org/CRAN/refmans/pls/html/gasoline.html) and the [pls implementation](https://doi.org/10.32614/CRAN.package.pls).

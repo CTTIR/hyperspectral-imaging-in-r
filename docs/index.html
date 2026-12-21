@@ -5,16 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <title>Hyperspectral Imaging in R</title>
 <meta name="author" content="R. Heller">
-<meta name="description" content="Image Calibration and Spectral Prediction. Six worked examples with data, code and independent checks.">
+<meta name="description" content="Image Calibration and Spectral Prediction. Twelve worked examples with data, code and independent checks.">
 <meta name="generator" content="bookdown 0.47 with bs4_book()">
 <meta property="og:title" content="Hyperspectral Imaging in R">
 <meta property="og:type" content="book">
 <meta property="og:url" content="https://cttir.github.io/hyperspectral-imaging-in-r/">
 <meta property="og:image" content="https://cttir.github.io/hyperspectral-imaging-in-r/images/cover-web.png">
-<meta property="og:description" content="Image Calibration and Spectral Prediction. Six worked examples with data, code and independent checks.">
+<meta property="og:description" content="Image Calibration and Spectral Prediction. Twelve worked examples with data, code and independent checks.">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Hyperspectral Imaging in R">
-<meta name="twitter:description" content="Image Calibration and Spectral Prediction. Six worked examples with data, code and independent checks.">
+<meta name="twitter:description" content="Image Calibration and Spectral Prediction. Twelve worked examples with data, code and independent checks.">
 <meta name="twitter:image" content="https://cttir.github.io/hyperspectral-imaging-in-r/images/cover-web.png">
 <!-- JS --><script src="style/vendor/clipboard.min.js"></script><script src="style/vendor/fuse.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
@@ -59,6 +59,12 @@
 <li><a class="" href="sec-ch-04-a-change-in-reference-during-acquisition.html"><span class="header-section-number">4</span> A change in reference during acquisition</a></li>
 <li><a class="" href="sec-ch-05-separating-specimens-before-selecting-bands.html"><span class="header-section-number">5</span> Separating specimens before selecting bands</a></li>
 <li><a class="" href="sec-ch-06-prediction-in-an-independent-acquisition-series.html"><span class="header-section-number">6</span> Prediction in an independent acquisition series</a></li>
+<li><a class="" href="sec-ch-07-cube-orientation.html"><span class="header-section-number">7</span> Orienting a spectral cube and recovering reflectance</a></li>
+<li><a class="" href="sec-ch-08-spectral-filter-width.html"><span class="header-section-number">8</span> Separating spectral structure from noise</a></li>
+<li><a class="" href="sec-ch-09-mixture-residual-map.html"><span class="header-section-number">9</span> Mapping mixtures and their residuals</a></li>
+<li><a class="" href="sec-ch-10-time-support-region.html"><span class="header-section-number">10</span> Observed time within an annotated region</a></li>
+<li><a class="" href="sec-ch-11-grouped-spectral-validation.html"><span class="header-section-number">11</span> Selecting a model within specimen groups</a></li>
+<li><a class="" href="sec-ch-12-new-series-drift.html"><span class="header-section-number">12</span> Quantifying drift after the model is fixed</a></li>
 <li><a class="" href="sec-resources.html">Tutorial index</a></li>
 <li><a class="" href="sec-colophon.html">Colophon</a></li>
 </ul>
@@ -77,12 +83,14 @@
 </div>
 <!-- page-provenance:end -->
 <p><a href="https://cttir.github.io/hyperspectral-imaging-in-r/sec-resources.html" aria-label="Browse tutorials for Hyperspectral Imaging in R"><img src="images/cover-web.png" width="188" align="right" alt="Hyperspectral Imaging in R cover" class="cover"></a> A ratio of 0.50 increased to 0.60 between two assessments of a spectrum. The signal recorded for the specimen had remained unchanged. In this example the difference could be attributed to the white reference used in the second calculation.</p>
-<p>The HyperLoom examples follow the order of the wavelengths, the allocation of reference measurements and the separation of spectra from different specimens. In the last chapter, a series acquired under changed conditions is retained for an independent assessment of the model.</p>
+<p>The HyperLoom examples follow the order of the wavelengths, the allocation of reference measurements and the separation of spectra from different specimens. In Chapter 6, a series acquired under changed conditions is retained for an independent assessment of the model.</p>
+<p>The third part starts with an interactive reflectance map. Raman measurements illustrate the effects of smoothing and incomplete observation. Near infrared spectra provide an independent example of model selection, prediction and drift. <a href="https://cttir.github.io/hyperspectral-imaging-in-r/sec-ch-07-cube-orientation.html">Start Part III</a>.</p>
 <div id="sec-reading" class="section level2 unnumbered">
 <h2>How to use this book<a class="anchor" aria-label="anchor" href="#sec-reading"><i class="fas fa-link"></i></a>
 </h2>
 <p>Each chapter begins with a calculation that can be repeated in a new R session. A second example examines the corresponding result in a larger dataset or with a different measurement procedure. Its table, figure and script refer to the same observations. The exercise at the end of the chapter can be answered independently of the packages.</p>
-<p>The <a href="sec-laboratory.html#sec-laboratory">laboratory guide</a> lists the software and data sources. The <a href="sec-resources.html#sec-resources">tutorial index</a> links to the 260 related examples in the CTTIR collection.</p>
+<p>The <a href="sec-laboratory.html#sec-laboratory">laboratory guide</a> lists the software and data sources. The <a href="sec-resources.html#sec-resources">tutorial index</a> links to the 266 related examples in the CTTIR collection.</p>
+<p>The third part starts with an interactive reflectance map. Raman measurements illustrate the effects of smoothing and incomplete observation. Near infrared spectra provide an independent example of model selection, prediction and drift.</p>
 </div>
 <div id="sec-overview" class="section level2 unnumbered">
 <h2>Chapters<a class="anchor" aria-label="anchor" href="#sec-overview"><i class="fas fa-link"></i></a>

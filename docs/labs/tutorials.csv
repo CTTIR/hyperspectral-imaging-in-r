@@ -259,3 +259,9 @@ tivis.r,Read a TIVITA Suite Hyperspectral Cube,https://cttir.github.io/tutorials
 tivis.r,Read the separate prerequisites for a quantitative scale,https://cttir.github.io/tutorials/tutorials/spectral-imaging/tivis-r-tivis-calibration-audit.html,0
 tivis.r,TIVITA Wavelength Axis,https://cttir.github.io/tutorials/tutorials/spectral-imaging/tivis-r-tivis-get-wavelengths.html,0
 tivis.r,Weight border tiles correctly when averaging a cube,https://cttir.github.io/tutorials/tutorials/spectral-imaging/tivis-r-tivis-map-windows.html,0
+Workflow,A false colour map with a numerical check,https://cttir.github.io/tutorials/tutorials/spectral-imaging/cube-orientation.html,1
+Workflow,Choosing the width of a spectral filter,https://cttir.github.io/tutorials/tutorials/spectral-imaging/spectral-filter-width.html,0
+Workflow,A residual map for a spectral mixture,https://cttir.github.io/tutorials/tutorials/spectral-imaging/mixture-residual-map.html,1
+Workflow,Time covered by a regional average,https://cttir.github.io/tutorials/tutorials/spectral-imaging/time-support-region.html,1
+Workflow,Keeping repeated spectra together in validation,https://cttir.github.io/tutorials/tutorials/spectral-imaging/grouped-spectral-validation.html,0
+Workflow,Drift in an independent series,https://cttir.github.io/tutorials/tutorials/spectral-imaging/new-series-drift.html,1

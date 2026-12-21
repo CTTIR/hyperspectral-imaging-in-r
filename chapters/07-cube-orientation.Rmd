@@ -1,0 +1,107 @@
+# Orienting a spectral cube and recovering reflectance {#sec-ch-07-cube-orientation}
+
+<!-- page-provenance:start -->
+::: {.page-provenance}
+*R. Heller · Date: 2026-12-21 · Last changed: 2026-12-21*
+:::
+<!-- page-provenance:end -->
+
+A white reference of 420 and a dark reference of 20 leave a span of 400 detector units. At a reading of 120, one quarter of this span is occupied. At another wavelength the same reading corresponds to one half of the span. Assigning the uncorrected readings to red, green and blue would give equal contributions to the two channels. The calibrated values differ by a factor of two.
+
+We use a spatial pattern with known spectra. A warp of the coordinate grid produces fine structures along which the proportions of three basis spectra vary. The variation in the image is entirely constructed. In particular, a bright region has no interpretation as a tissue class.
+
+## A calculation by hand {#sec-ch-07-cube-orientation-calculation}
+
+Subtract the dark reading from both the signal and the white reference. Compare the second and third bands. Their ratios are equal, although a change of one detector unit would move the third ratio by 0.5. We exclude spans below 30 in this small example. We also flag readings above white before deciding whether saturation, geometry or a different surface explains them. Either decision requires information about the acquisition.
+
+```r
+dark <- c(20, 20, 20, 20)
+white <- c(420, 220, 22, 420)
+signal <- c(120, 120, 21, 440)
+span <- white - dark
+out <- data.frame(Band = 1:4, Span = span, Ratio = (signal-dark)/span,
+                  Use = as.integer(span >= 30 & signal <= white))
+print(out)
+```
+
+| Band | Span | Ratio | Use |
+| --- | --- | --- | --- |
+| 1 | 400 | 0.25 | 1 |
+| 2 | 200 | 0.5 | 1 |
+| 3 | 2 | 0.5 | 0 |
+| 4 | 400 | 1.05 | 0 |
+
+```{=html}
+<div class="measurement" data-lab="7" data-section="C7"></div>
+```
+
+## A false colour map with a numerical check {#sec-ch-07-cube-orientation-measurement}
+
+Start with one pixel in the lower left corner. In the numerical extract the first coordinate changes fastest. HyperspectR stores our two coordinates in the first two dimensions and the wavelength in the third. We use the first coordinate as the horizontal position, and transpose the colour matrix for display. A reversal of the second index then puts increasing vertical coordinates towards the top. With a camera file, record a marked corner before changing this convention.
+
+The portable map retains every second band of the original 31. Its initial green band is 540 nm. The printed composite uses 550 nm. This deliberate difference is easy to overlook when comparing two exports.
+
+```{=html}
+<p class="lab-links"><a href="labs/7/calculation.R" download>Calculation in R</a> · <a href="labs/7/example.R" download>Complete R script</a> · <a href="labs/7/observations.csv" download>Data</a> · <a href="labs/7/comparison.csv" download>Results</a> · <a href="labs/7/comparison.png" download>Figure</a></p>
+```
+
+```r
+set.seed(41)
+axis <- seq(-1, 1, length.out = 176)
+xy <- expand.grid(x = axis, y = axis)
+u <- with(xy, x + .21 * sin(5*y + sin(x*6)) + .07 * cos(y*14))
+v <- with(xy, y + .17 * cos(5*x - cos(4*y)) + .06 * sin(x*19))
+r <- sqrt(u^2 + v^2)
+a <- atan2(v, u)
+s <- sin(34*r + 4*sin(5*a + r*13) + 1.1*cos(70*r))
+parts <- cbind(exp(1.7*s), exp(2*cos(7*a + 16*r)), exp(2*sin(12*u - 9*v)))
+parts <- parts / rowSums(parts)
+wave <- seq(420, 720, 10)
+ref <- sapply(c(460, 550, 660), function(w) .06 + .78*exp(-((wave-w)/41)^2))
+truth <- parts %*% t(ref)
+dark <- rep(26, length(wave))
+white <- 810 - (wave - 570)^2 / 160
+raw <- round(sweep(sweep(truth, 2, white-dark, "*"), 2, dark, "+") +
+             matrix(rnorm(length(truth), sd = 3), nrow(truth)))
+as_cube <- function(x) array(x, c(176, 176, length(wave)))
+input <- hyperspectR::hsi_cube(as_cube(raw), wave)
+field <- function(x) as_cube(rep(x, each = nrow(xy)))
+cal <- hyperspectR::hs_calibrate(input, dark = field(dark), white = field(white))
+m <- matrix(cal$data, ncol = length(wave))
+
+stopifnot(all(white - dark > 30))
+j <- c(25, 14, 5)
+obs <- data.frame(xy, raw[, j], m[, j])
+names(obs)[3:8] <- paste0(rep(c("raw", "ratio"), each = 3), rep(wave[j], 2))
+obs <- cbind(obs, setNames(as.data.frame(round(m[, seq(1,31,2)],4)),
+                           paste0("nm", wave[seq(1,31,2)])))
+tab <- data.frame(nm = wave[j], Dark = dark[j], White = white[j],
+                  Mean = colMeans(m[, j]),
+                  RMSE = sqrt(colMeans((m[, j] - truth[, j])^2)))
+stopifnot(max(tab$RMSE) < .01)
+```
+
+| nm | Dark | White | Mean | RMSE |
+| --- | --- | --- | --- | --- |
+| 660 | 26 | 759.38 | 0.34309 | 0.0041126 |
+| 550 | 26 | 807.5 | 0.31344 | 0.0038375 |
+| 460 | 26 | 734.38 | 0.30795 | 0.0042591 |
+
+![Three positions on a simulated reflectance field and their wavelength profiles.](images/7.png){width=98%}
+
+```{=html}
+<p><a href="labs/7/atlas.html" target="_blank" rel="noopener">Explore the spectral cube in a separate window</a></p>
+<iframe title="Explore the spectral cube" src="labs/7/atlas.html" loading="lazy" style="border:0;border-radius:12px;width:100%;height:clamp(670px,85vh,890px)"></iframe>
+```
+
+Use the table to read the mean and root mean square deviation for each displayed band. The latter is about four thousandths of a reflectance unit. We can calculate it here because the simulated signal before rounding and noise is known for every pixel. The corresponding quantity would require repeated measurements or a suitable reference in an acquired series.
+
+## What changes with the assumption? {#sec-ch-07-cube-orientation-review}
+
+Set all three controls to 660 nm. The image loses its colour, while the profile at the chosen location stays fixed. Next exchange the first and last controls. A different hue with unchanged coordinates and an unchanged curve is a display effect. As a further check, divide one unrounded corrected reading in the extract by the value obtained from the two references. Apart from rounding the quotient should be one.
+
+The [companion tutorial](https://cttir.github.io/tutorials/tutorials/spectral-imaging/cube-orientation.html) includes the [full plotting commands](https://github.com/CTTIR/hyperspectral-imaging-in-r/blob/main/labs/7/example.R) and the numerical extract for this figure.
+
+## Data and software {#sec-ch-07-cube-orientation-data}
+
+[hyperspectR · R. Heller and contributors](https://github.com/CTTIR/hyperspectR/tree/379bb2efe67c9640c68f40a4ec9d4f4477a00a7f) provide the package interface used here.

@@ -1,0 +1,6 @@
+t <- c(0,1,2,4,7)
+y <- c(1,2,NA,5,6)
+ok <- is.finite(head(y,-1)) & is.finite(tail(y,-1))
+out <- data.frame(Start = head(t,-1), Duration = diff(t), Used = diff(t)*ok)
+print(out)
+write.csv(out, "calculation.csv", row.names = FALSE)

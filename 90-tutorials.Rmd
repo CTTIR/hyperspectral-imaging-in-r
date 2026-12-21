@@ -6,13 +6,22 @@
 :::
 <!-- page-provenance:end -->
 
-The following 260 examples are arranged by package. Each title opens the corresponding tutorial with its own code, data and results. The [CTTIR tutorial collection](https://cttir.github.io/tutorials/) also includes related statistical methods.
+The following 266 examples are arranged by workflow and package. Each title opens the corresponding tutorial with its own code, data and results. The [CTTIR tutorial collection](https://cttir.github.io/tutorials/) also includes related statistical methods.
 
 An example marked as a simulation illustrates a package interface using simulated values. It cannot establish the behaviour of the corresponding instrument.
 
 ```{=html}
 <div class="filtertools"></div>
 ```
+
+## Imaging workflow {#sec-package-workflow .unnumbered}
+
+- [A false colour map with a numerical check](https://cttir.github.io/tutorials/tutorials/spectral-imaging/cube-orientation.html)
+- [Choosing the width of a spectral filter](https://cttir.github.io/tutorials/tutorials/spectral-imaging/spectral-filter-width.html)
+- [A residual map for a spectral mixture](https://cttir.github.io/tutorials/tutorials/spectral-imaging/mixture-residual-map.html)
+- [Time covered by a regional average](https://cttir.github.io/tutorials/tutorials/spectral-imaging/time-support-region.html)
+- [Keeping repeated spectra together in validation](https://cttir.github.io/tutorials/tutorials/spectral-imaging/grouped-spectral-validation.html)
+- [Drift in an independent series](https://cttir.github.io/tutorials/tutorials/spectral-imaging/new-series-drift.html)
 
 ## cuvis.r {#sec-package-cuvis-r .unnumbered}
 

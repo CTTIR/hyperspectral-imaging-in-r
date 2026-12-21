@@ -59,6 +59,12 @@
 <li><a class="" href="sec-ch-04-a-change-in-reference-during-acquisition.html"><span class="header-section-number">4</span> A change in reference during acquisition</a></li>
 <li><a class="" href="sec-ch-05-separating-specimens-before-selecting-bands.html"><span class="header-section-number">5</span> Separating specimens before selecting bands</a></li>
 <li><a class="" href="sec-ch-06-prediction-in-an-independent-acquisition-series.html"><span class="header-section-number">6</span> Prediction in an independent acquisition series</a></li>
+<li><a class="" href="sec-ch-07-cube-orientation.html"><span class="header-section-number">7</span> Orienting a spectral cube and recovering reflectance</a></li>
+<li><a class="" href="sec-ch-08-spectral-filter-width.html"><span class="header-section-number">8</span> Separating spectral structure from noise</a></li>
+<li><a class="" href="sec-ch-09-mixture-residual-map.html"><span class="header-section-number">9</span> Mapping mixtures and their residuals</a></li>
+<li><a class="" href="sec-ch-10-time-support-region.html"><span class="header-section-number">10</span> Observed time within an annotated region</a></li>
+<li><a class="" href="sec-ch-11-grouped-spectral-validation.html"><span class="header-section-number">11</span> Selecting a model within specimen groups</a></li>
+<li><a class="" href="sec-ch-12-new-series-drift.html"><span class="header-section-number">12</span> Quantifying drift after the model is fixed</a></li>
 <li><a class="" href="sec-resources.html">Tutorial index</a></li>
 <li><a class="" href="sec-colophon.html">Colophon</a></li>
 </ul>
@@ -154,7 +160,7 @@
 <p>The image obtained with hyperannotatR was divided into eight strips. In the first and last strips the means were approximately minus 0.445 and minus 0.446, respectively. Within each strip considerable variation can be concealed by a similar mean. Compare the dispersion within the strips with the difference between their means and inspect the underlying positions before attributing the difference to acquisition.</p>
 <p class="lab-links"><a href="labs/3/calculation.R" download>Calculation in R</a> · <a href="labs/3/example.R" download>Complete R script</a> · <a href="labs/3/observations.csv" download>Data</a> · <a href="labs/3/comparison.csv" download>Results</a> · <a href="labs/3/comparison.png" download>Figure</a></p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va">hyperannotatR</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/CTTIR/hyperannotatR">hyperannotatR</a></span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">2026</span><span class="op">)</span></span>
 <span><span class="va">img</span> <span class="op">&lt;-</span> <span class="fu">at_example_image</span><span class="op">(</span><span class="st">"cube"</span><span class="op">)</span></span>
 <span><span class="va">v</span> <span class="op">&lt;-</span> <span class="fu">at_band_view</span><span class="op">(</span><span class="va">img</span>, <span class="st">"normalized_difference"</span>, bands <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">30</span>,<span class="fl">10</span><span class="op">)</span><span class="op">)</span></span>

@@ -59,6 +59,12 @@
 <li><a class="" href="sec-ch-04-a-change-in-reference-during-acquisition.html"><span class="header-section-number">4</span> A change in reference during acquisition</a></li>
 <li><a class="" href="sec-ch-05-separating-specimens-before-selecting-bands.html"><span class="header-section-number">5</span> Separating specimens before selecting bands</a></li>
 <li><a class="" href="sec-ch-06-prediction-in-an-independent-acquisition-series.html"><span class="header-section-number">6</span> Prediction in an independent acquisition series</a></li>
+<li><a class="" href="sec-ch-07-cube-orientation.html"><span class="header-section-number">7</span> Orienting a spectral cube and recovering reflectance</a></li>
+<li><a class="" href="sec-ch-08-spectral-filter-width.html"><span class="header-section-number">8</span> Separating spectral structure from noise</a></li>
+<li><a class="" href="sec-ch-09-mixture-residual-map.html"><span class="header-section-number">9</span> Mapping mixtures and their residuals</a></li>
+<li><a class="" href="sec-ch-10-time-support-region.html"><span class="header-section-number">10</span> Observed time within an annotated region</a></li>
+<li><a class="" href="sec-ch-11-grouped-spectral-validation.html"><span class="header-section-number">11</span> Selecting a model within specimen groups</a></li>
+<li><a class="" href="sec-ch-12-new-series-drift.html"><span class="header-section-number">12</span> Quantifying drift after the model is fixed</a></li>
 <li><a class="" href="sec-resources.html">Tutorial index</a></li>
 <li><a class="" href="sec-colophon.html">Colophon</a></li>
 </ul>
@@ -140,10 +146,10 @@
 <p>Each of the eleven planes in the example contains 100 values. Their means increase from approximately 0.050 in the first plane to 0.699 in the last plane. The individual spectra can be recovered by retaining the first two indices and varying the third. The plane summaries average over these positions. Similar means are compatible with marked differences in individual spectra.</p>
 <p class="lab-links"><a href="labs/1/calculation.R" download>Calculation in R</a> · <a href="labs/1/example.R" download>Complete R script</a> · <a href="labs/1/observations.csv" download>Data</a> · <a href="labs/1/comparison.csv" download>Results</a> · <a href="labs/1/comparison.png" download>Figure</a></p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/cttir/hyperspectR">hyperspectR</a></span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/CTTIR/hyperspectR">hyperspectR</a></span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">2026</span><span class="op">)</span></span>
-<span><span class="va">hdr_path</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://cttir.github.io/hyperspectR/reference/hs_example_files.html">hs_example_files</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="va">result</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://cttir.github.io/hyperspectR/reference/hs_read_cube.html">hs_read_cube</a></span><span class="op">(</span><span class="va">hdr_path</span>, verbose <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
+<span><span class="va">hdr_path</span> <span class="op">&lt;-</span> <span class="fu">hs_example_files</span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="va">result</span> <span class="op">&lt;-</span> <span class="fu">hs_read_cube</span><span class="op">(</span><span class="va">hdr_path</span>, verbose <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Keep a numeric extract of the result for the comparison.</span></span>
 <span><span class="va">field</span> <span class="op">&lt;-</span> <span class="va">result</span><span class="op">$</span><span class="va">data</span></span>
