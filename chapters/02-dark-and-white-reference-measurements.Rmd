@@ -1,0 +1,107 @@
+# Dark and white reference measurements {#sec-ch-02-dark-and-white-reference-measurements}
+
+<!-- page-provenance:start -->
+::: {.page-provenance}
+*R. Heller · Date: 2026-12-21 · Last changed: 2026-12-21*
+:::
+<!-- page-provenance:end -->
+
+The recorded signal amounted to 250 units. At the same wavelength, 10 and 490 units were recorded for the dark and white references, respectively. Subtracting the dark signal from both measurements and dividing the corrected sample signal by the corrected white signal yielded a ratio of 0.50. The calculation assumes comparable acquisition conditions and a linear response over the range examined.
+
+Substituting a white reference of 410 units increased the ratio to 0.60, whilst the sample signal remained unchanged. The absolute difference amounted to 0.10. Relative to the initial value this corresponded to an increase of 20%. The two expressions refer to different denominators.
+
+The ratio is relative to the reference used. For a calibrated standard the wavelength-specific reflectance of the standard has to be considered when estimating absolute reflectance. Where the denominator approaches zero, small fluctuations of the recorded signal result in appreciable changes in the ratio. Retain the original values and the reason for excluding a band.
+
+## Calculation in R {#sec-ch-02-dark-and-white-reference-measurements-calculation}
+
+```r
+white <- c(10,330,370,410,450,490)
+dark <- 10
+signal <- 250
+ratio <- ifelse(white>dark,(signal-dark)/(white-dark),NA_real_)
+out <- data.frame(White=white, Span=white-dark, Ratio=ratio)
+stopifnot(is.na(ratio[1]),ratio[4]==.6,ratio[6]==.5)
+print(out)
+```
+
+| White | Span | Ratio |
+| ---: | ---: | ---: |
+| 10 | 0 | NA |
+| 330 | 320 | 0.75 |
+| 370 | 360 | 0.66667 |
+| 410 | 400 | 0.6 |
+| 450 | 440 | 0.54545 |
+| 490 | 480 | 0.5 |
+
+```{=html}
+<div class="measurement" data-lab="2" data-section="C2"></div>
+```
+
+## Uncertainty of a reference ratio {#sec-ch-02-dark-and-white-reference-measurements-comparison}
+
+In the second example the recorded sample signal increases from 20 to 100 units. The corresponding ratios range from 0.08 to 0.72. The reported uncertainty also varies with signal intensity. The same dark measurement enters the numerator and denominator. When both are derived from a common recording, their errors should be considered jointly in an assessment of uncertainty.
+
+```{=html}
+<p class="lab-links"><a href="labs/2/calculation.R" download>Calculation in R</a> · <a href="labs/2/example.R" download>Complete R script</a> · <a href="labs/2/observations.csv" download>Data</a> · <a href="labs/2/comparison.csv" download>Results</a> · <a href="labs/2/comparison.png" download>Figure</a></p>
+```
+
+```r
+library(hyperspectR)
+set.seed(2026)
+# Synthetic identities and thresholds illustrate the contract only.
+d <- c(1L, 2L, 1L)
+capture <- function(counts, role, key) {
+  ref <- list(role = role, source_sha256 = strrep(key, 64),
+    sensor_id = "demo", grid_id = "grid", response_id = "band",
+    setup_id = "bench", integration_time_ms = 25, gain = 1,
+    temperature_c = 20, linear = TRUE, verified = TRUE)
+  hsi_cube(array(counts, d), 550, mask = matrix(TRUE, 1, 2),
+    metadata = list(processing_mode = "raw", encoding = "linear",
+      sample_valid = array(TRUE, d), frame_flags = 0L, reference = ref))
+}
+u <- list(signal = array(2, d), dark = array(1, d),
+          white = array(3, d), panel = 0.01)
+rules <- list(id = "demo", evidence = "test design", panel_id = "P",
+  panel_evidence = "test fixture", independent = TRUE, min_span = 10,
+  min_snr = 5, saturation = 255, max_uncertainty = .05,
+  max_temperature_delta = 1)
+dat <- data.frame(raw = seq(20, 100, 10), dark = 10, white = 110, panel = .8)
+tab <- purrr::map_dfr(dat$raw, function(x) {
+  z <- hs_reference_calibrate(capture(c(x,255), "signal", "a"),
+    capture(10, "dark", "b"), capture(110, "white", "c"),
+    data.frame(wavelength = 550, reflectance = .8), u, rules)
+  stopifnot(hs_reference_validate(z))
+  swapped <- z
+  swapped$cube$data[1] <- z$cube$data[1] + .02
+  caught <- inherits(try(hs_reference_validate(swapped), silent = TRUE), "try-error")
+  stopifnot(caught, abs(z$cube$data[1] - .8*(x-10)/100) < 1e-8)
+  data.frame(Signal = x, Reflectance = z$cube$data[1], Uncertainty = z$uncertainty[1])
+})
+print(tab, row.names = FALSE)
+```
+
+| Signal | Reflectance | Uncertainty |
+| --- | ---: | ---: |
+| 20 | 0.08 | 0.017737 |
+| 30 | 0.16 | 0.018 |
+| 40 | 0.24 | 0.01866 |
+| 50 | 0.32 | 0.019677 |
+| 60 | 0.4 | 0.021 |
+| 70 | 0.48 | 0.022574 |
+| 80 | 0.56 | 0.024352 |
+| 90 | 0.64 | 0.026291 |
+| 100 | 0.72 | 0.028358 |
+
+![Uncertainty of a reference ratio. The rows correspond to the preceding comparison table.](images/2.png){width=84%}
+
+The [complete R script](https://github.com/CTTIR/hyperspectral-imaging-in-r/blob/main/labs/2/example.R) includes the data preparation and plotting commands. See also [Checking a reference correction against a known reflectance · hyperspectR](https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperspectr-hs-reference-validate.html).
+
+## Exercise {#sec-ch-02-dark-and-white-reference-measurements-exercise}
+
+**What is the effect of a constant additive offset?**
+
+Increase the sample, white and dark readings by 15 units. Both corrected differences remain unchanged and the ratio is again 0.50 for the original reference. If only the sample reading is increased, the ratio becomes 255/480, approximately 0.531. The distinction is relevant if a dark recording is obtained once and reused after a change in the offset of the instrument.
+
+## For reviewers {#sec-ch-02-dark-and-white-reference-measurements-review}
+
+Were the sample and standard recorded with comparable settings? Request the dark signal, the white signal, the measurements excluded because of saturation and the range of the corrected denominator. State whether the reported values are relative to the standard or have been corrected for its reflectance.

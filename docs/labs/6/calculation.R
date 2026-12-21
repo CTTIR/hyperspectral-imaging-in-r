@@ -1,0 +1,11 @@
+series <- rep(1:3, each=4)
+ratio <- rep(c(.1,.3,.5,.7),3)
+ref <- 1 + 2*ratio
+signal <- ratio + .05*(series==3)
+d <- data.frame(series,ref,signal)
+fit <- lm(ref~signal,data=d,subset=series<3)
+pred <- predict(fit,newdata=d)
+out <- aggregate(cbind(Bias=pred-ref,MAE=abs(pred-ref)),list(Series=series),mean)
+stopifnot(abs(out$Bias[3]-.1)<1e-10)
+print(out)
+write.csv(out,"C6.csv",row.names=FALSE)

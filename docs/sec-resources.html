@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<title>Tutorial index | Hyperspectral Imaging in R</title>
+<meta name="author" content="R. Heller">
+<meta name="description" content="R. Heller · Date: 2026-12-21 · Last changed: 2026-12-21  The following 260 examples are arranged by package. Each title opens the corresponding tutorial with its own code, data and results. The...">
+<meta name="generator" content="bookdown 0.47 with bs4_book()">
+<meta property="og:title" content="Tutorial index | Hyperspectral Imaging in R">
+<meta property="og:type" content="book">
+<meta property="og:url" content="https://cttir.github.io/hyperspectral-imaging-in-r/sec-resources.html">
+<meta property="og:image" content="https://cttir.github.io/hyperspectral-imaging-in-r/images/cover.png">
+<meta property="og:description" content="R. Heller · Date: 2026-12-21 · Last changed: 2026-12-21  The following 260 examples are arranged by package. Each title opens the corresponding tutorial with its own code, data and results. The...">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Tutorial index | Hyperspectral Imaging in R">
+<meta name="twitter:description" content="R. Heller · Date: 2026-12-21 · Last changed: 2026-12-21  The following 260 examples are arranged by package. Each title opens the corresponding tutorial with its own code, data and results. The...">
+<meta name="twitter:image" content="https://cttir.github.io/hyperspectral-imaging-in-r/images/cover.png">
+<!-- JS --><script src="style/vendor/clipboard.min.js"></script><script src="style/vendor/fuse.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
+<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><link href="libs/Inter-0.4.10/font.css" rel="stylesheet">
+<link href="libs/JetBrains_Mono-0.4.10/font.css" rel="stylesheet">
+<script src="libs/bs3compat-0.11.0/transition.js"></script><script src="libs/bs3compat-0.11.0/tabs.js"></script><script src="libs/bs3compat-0.11.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
+<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><link rel="stylesheet" href="style/font-awesome.min.css">
+<script defer src="style/measure.js"></script><script src="style/vendor/autocomplete.jquery.min.js"></script><script src="style/vendor/mark.min.js"></script><!-- CSS --><style type="text/css">
+
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  </style>
+<link rel="stylesheet" href="style/style.css">
+</head>
+<body data-spy="scroll" data-target="#toc">
+
+<div class="container-fluid">
+<div class="row">
+  <header class="col-sm-12 col-lg-3 sidebar sidebar-book"><a class="sr-only sr-only-focusable" href="#content">Skip to main content</a>
+
+    <div class="d-flex align-items-start justify-content-between">
+      <h1>
+        <a href="index.html" title="Image Calibration and Spectral Prediction">Hyperspectral Imaging in R</a>:
+        <small class="text-muted">Image Calibration and Spectral Prediction</small>
+      </h1>
+      <button class="btn btn-outline-primary d-lg-none ml-2 mt-1" type="button" data-toggle="collapse" data-target="#main-nav" aria-expanded="true" aria-controls="main-nav"><i class="fas fa-bars"></i><span class="sr-only">Show table of contents</span></button>
+    </div>
+
+    <div id="main-nav" class="collapse-lg">
+      <form role="search">
+        <input id="search" class="form-control" type="search" placeholder="Search" aria-label="Search">
+</form>
+
+      <nav aria-label="Table of contents"><h2>Table of contents</h2>
+        <ul class="book-toc list-unstyled">
+<li><a class="" href="index.html">Welcome!</a></li>
+<li><a class="" href="sec-00-impressum.html">Impressum</a></li>
+<li><a class="" href="sec-00-about-the-author.html">About the author</a></li>
+<li><a class="" href="sec-laboratory.html">Laboratory guide</a></li>
+<li><a class="" href="sec-ch-01-identifying-a-spectrum-in-an-image-cube.html"><span class="header-section-number">1</span> Identifying a spectrum in an image cube</a></li>
+<li><a class="" href="sec-ch-02-dark-and-white-reference-measurements.html"><span class="header-section-number">2</span> Dark and white reference measurements</a></li>
+<li><a class="" href="sec-ch-03-comparing-band-images-on-a-common-scale.html"><span class="header-section-number">3</span> Comparing band images on a common scale</a></li>
+<li><a class="" href="sec-ch-04-a-change-in-reference-during-acquisition.html"><span class="header-section-number">4</span> A change in reference during acquisition</a></li>
+<li><a class="" href="sec-ch-05-separating-specimens-before-selecting-bands.html"><span class="header-section-number">5</span> Separating specimens before selecting bands</a></li>
+<li><a class="" href="sec-ch-06-prediction-in-an-independent-acquisition-series.html"><span class="header-section-number">6</span> Prediction in an independent acquisition series</a></li>
+<li><a class="active" href="sec-resources.html">Tutorial index</a></li>
+<li><a class="" href="sec-colophon.html">Colophon</a></li>
+</ul>
+
+        <div class="book-extra">
+          <p><a id="book-repo" href="https://github.com/CTTIR/hyperspectral-imaging-in-r">View book source <i class="fab fa-github"></i></a></p>
+        </div>
+      </nav>
+</div>
+  </header><main class="col-sm-12 col-md-9 col-lg-7" id="content"><div id="sec-resources" class="section level1 unnumbered">
+<h1>Tutorial index<a class="anchor" aria-label="anchor" href="#sec-resources"><i class="fas fa-link"></i></a>
+</h1><nav aria-label="Book downloads" class="book-downloads"><a href="hyperspectral-imaging-in-r.pdf">Entire book (PDF)</a> · <a href="hyperspectral-imaging-in-r.epub">Entire book (EPUB)</a></nav>
+<!-- page-provenance:start -->
+<div class="page-provenance">
+<p><em>R. Heller · Date: 2026-12-21 · Last changed: 2026-12-21</em></p>
+</div>
+<!-- page-provenance:end -->
+<p>The following 260 examples are arranged by package. Each title opens the corresponding tutorial with its own code, data and results. The <a href="https://cttir.github.io/tutorials/">CTTIR tutorial collection</a> also includes related statistical methods.</p>
+<p>An example marked as a simulation illustrates a package interface using simulated values. It cannot establish the behaviour of the corresponding instrument.</p>
+<div class="filtertools"></div>
+<div id="sec-package-cuvis-r" class="section level2 unnumbered">
+<h2>cuvis.r<a class="anchor" aria-label="anchor" href="#sec-package-cuvis-r"><i class="fas fa-link"></i></a>
+</h2>
+<ul>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/cuvis-r-cuvis-calibration-audit.html">Audit the availability of calibration references (simulation)</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/cuvis-r-cuvis-can-process.html">Compare readiness rules before processing a measurement (simulation)</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/cuvis-r-cuvis-session-info.html">Compare session durations under irregular sampling (simulation)</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/cuvis-r-cuvis-reprocess.html">Diagnose unstable ratios in a corrected spectrum (simulation)</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/cuvis-r-cuvis-session-count.html">Distinguish scheduled slots from observed frames (simulation)</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/cuvis-r-cuvis-processing-context.html">Estimate the effect of using a shared reference (simulation)</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/cuvis-r-cuvis-channels.html">Inventory channels before combining measurements (simulation)</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/cuvis-r-cuvis-quality.html">Joint eligibility from frame and pixel flags</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/cuvis-r-cuvis-slot-index.html">Preserve the original slot index when filtering frames (simulation)</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/cuvis-r-cuvis-read-channel.html">Verify a rectangular channel read against a known pattern (simulation)</a></li>
+</ul>
+</div>
+<div id="sec-package-hyperannotatr" class="section level2 unnumbered">
+<h2>hyperannotatR<a class="anchor" aria-label="anchor" href="#sec-package-hyperannotatr"><i class="fas fa-link"></i></a>
+</h2>
+<ul>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperannotatr-at-mask-boundary.html">A boundary band is a set of pixels</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperannotatr-at-grid-burn.html">A rating grid for burn depth assessment</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperannotatr-at-roi-ring.html">An annulus with inward and outward offsets</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperannotatr-at-roi-area.html">Area of rectangular regions</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperannotatr-at-summary-table.html">Audit annotation areas across repeated images</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperannotatr-at-wavelengths.html">Band centre wavelengths</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperannotatr-at-snap.html">Bounding the displacement from grid snapping</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperannotatr-at-flip-y.html">Changing the origin of image coordinates</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperannotatr-at-registered-record.html">Check a coordinate transform against its inverse</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperannotatr-at-remove-roi.html">Check region membership after excluding one annotation</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperannotatr-at-fix-geometry.html">Check that a second geometry repair leaves area unchanged</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperannotatr-at-mask-preview.html">Check the area fraction of a downsampled annotation</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperannotatr-at-current.html">Check the current image when moving through a review queue</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperannotatr-at-roi-polygon.html">Checking polygon area with a slanted triangle</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperannotatr-at-compare-mask-counts.html">Compare registered label areas with a reference table</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperannotatr-at-convert-values.html">Convert spectral values between declared units</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperannotatr-at-physical-tile.html">Converting stored counts on a single tile</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperannotatr-at-mask-derive.html">Derive a training mask from layer masks</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperannotatr-at-check-geometry.html">Detect annotations that extend beyond the image</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperannotatr-at-roi-distance.html">Distance of rectangular regions</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperannotatr-at-is-spectral.html">Distinguish a wavelength axis from a list of channels</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperannotatr-at-hsi-meta.html">Estimate the size of spectral extracts from image metadata</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperannotatr-at-extract-spectrum.html">Extract mean/median spectra for a spectral cube</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperannotatr-at-extract.html">Extract summary statistics under ROIs</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperannotatr-at-batch-check-geometry.html">Finding a boundary error in a batch of annotations</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperannotatr-at-extract-pixels.html">From pixel values to summaries of annotated regions</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperannotatr-at-project.html">Group annotations without moving their coordinates</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperannotatr-at-roi-ellipse.html">How many segments does an ellipse need?</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperannotatr-at-clamp.html">How much of a moving rectangle remains visible?</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperannotatr-at-stage-qupflowr.html">Inspect a proposed annotation merge before applying it</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperannotatr-at-roi-intersect.html">Intersect of rectangular regions</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperannotatr-at-batch-apply.html">Keep image order when applying a shared operation</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperannotatr-at-mask-legend.html">Legend of a mask</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperannotatr-at-canvas-fit.html">Link a zoom request to a region of interest</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperannotatr-at-mask-agreement.html">Mask overlap when a label shifts by one pixel</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperannotatr-at-remove-layer.html">Measure what a layer removal would leave behind</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperannotatr-at-roi-symdiff.html">Measuring exclusive coverage in spectral annotations</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperannotatr-at-roi-union.html">Merging spectral sampling windows of unequal size</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperannotatr-at-roi-overlaps.html">Overlaps of rectangular regions</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperannotatr-at-rois-overlap.html">Pairwise overlap and double counting in a layer</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperannotatr-at-mask-stats.html">Per-value statistics of a mask</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperannotatr-at-plot-mask.html">Plot a mask</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperannotatr-at-transform.html">Preserve a region across pyramid levels</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperannotatr-at-pixel-size.html">Preserve image extent when pixel size changes</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperannotatr-at-roi-rescale.html">Preserving area across image pyramid levels</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperannotatr-at-mask.html">Rasterise ROIs to a mask (label grid)</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperannotatr-at-layers.html">Reconcile a layer inventory with its individual regions</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperannotatr-at-band-view.html">Reconstructing a band index one strip at a time</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperannotatr-at-band-operations.html">Registered band operations</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperannotatr-at-roi-difference.html">Removing shared support from a spectral reference</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperannotatr-at-resolve-masks.html">Resolve a pair of masks with missing cells</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperannotatr-at-roi-bbox.html">ROI bounding box</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperannotatr-at-roi-from-sf.html">Round-trip a polygon between sf and spectral annotations</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperannotatr-at-rois.html">Separate counts from total region area by label</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperannotatr-at-summary.html">Summarise a project</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperannotatr-at-roi-contains.html">Test whether points fall inside an ROI</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperannotatr-at-roi-buffer.html">The area gained by buffering a rectangle</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperannotatr-at-add-roi.html">Trace the area added by each new region</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperannotatr-at-roi-simplify.html">Trading contour detail for fewer coordinates</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperannotatr-at-roi-centroid.html">Translation as a test of a region centroid</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperannotatr-at-check-containment.html">When touching the edge still counts as inside</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperannotatr-at-mask-stack.html">When two annotation layers share the same pixels</a></li>
+</ul>
+</div>
+<div id="sec-package-hyperloom" class="section level2 unnumbered">
+<h2>hyperloom<a class="anchor" aria-label="anchor" href="#sec-package-hyperloom"><i class="fas fa-link"></i></a>
+</h2>
+<ul>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperloom-hyperloom-capabilities.html">Available interfaces for a spectral workflow</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperloom-hyperloom-preflight.html">Check which parts of a spectral workflow are locally available</a></li>
+</ul>
+</div>
+<div id="sec-package-hypermodr" class="section level2 unnumbered">
+<h2>hypermodR<a class="anchor" aria-label="anchor" href="#sec-package-hypermodr"><i class="fas fa-link"></i></a>
+</h2>
+<ul>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hypermodr-hm-dual-stream-mhsi.html">A two-stream model specification and an ablation exercise (simulation)</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hypermodr-hm-apply-calibration.html">Apply a frozen calibrator without learning from new outcomes</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hypermodr-hm-bake.html">Apply immutable training transformations</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hypermodr-hm-active-learning.html">Building a label queue without using the held-out case</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hypermodr-hm-spectralgpt.html">Check label balance in a proposed spectral image task</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hypermodr-hm-physics-kernel.html">Checking a physical inverse against a fitted calibration</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hypermodr-hm-submit-job.html">Compare a background fit with the same fit in the foreground</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hypermodr-hm-compare.html">Compare matched predictions using paired whole-unit resampling</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hypermodr-hm-workflow.html">Compare neighbour settings on a fixed group split</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hypermodr-hm-dataset.html">Construct a native spectral dataset</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hypermodr-hm-models.html">Count model choices without counting a shared entry twice</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hypermodr-hm-spectral-library.html">Declare an extinction or response library</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hypermodr-hm-spectralearth.html">Define independent image groups before choosing a spectral model</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hypermodr-hm-reliability.html">Describe confidence bins and coverage-risk without claiming OOD validation</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hypermodr-hm-resolve-checkpoint.html">Distinguish a fixed model revision from a changing label (simulation)</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hypermodr-hm-task.html">Distinguish spectra from independent sampling units</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hypermodr-hm-evaluate.html">Evaluate predictions against an explicitly aligned reference</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hypermodr-hm-pool.html">Explicitly pool all valid spatial pixels</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hypermodr-hm-fit.html">Fit a workflow using training indices only</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hypermodr-hm-prep.html">Freeze the training scale before transforming new spectra</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hypermodr-hm-example.html">Generate an explicitly synthetic grouped spectral example</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hypermodr-hm-from-tivis.html">Import an explicitly profiled TIVITA measurement list</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hypermodr-hm-benchmark-protocol.html">Inspect the roles in a spectral benchmark plan</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hypermodr-hm-temporal-model.html">Inspect the time assumptions of sequence models</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hypermodr-hm-cancel-job.html">Keep cancelled resampling folds out of an average</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hypermodr-hm-stage-annotations.html">Keep unknown labels separate from the background</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hypermodr-hm-coordinates.html">Map image coordinates through explicit geometry</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hypermodr-hm-transfer-fit.html">Measure retention after spectral transfer</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hypermodr-hm-bootstrap.html">Paired whole-unit bootstrap of fixed predictions</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hypermodr-hm-split.html">Plan grouped resampling</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hypermodr-hm-predict.html">Predict with a fitted workflow</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hypermodr-hm-spectra.html">Read native spectra without spatial reduction</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hypermodr-hm-from-hv-block.html">Retain original frame identifiers through a spectral subset</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hypermodr-hm-calibrate.html">Separate calibration from the final probability check</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hypermodr-hm-extract-native.html">Separate masked pooling from full-frame averaging (simulation)</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hypermodr-hm-tune.html">Tune a neighbour count without crossing subject boundaries</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hypermodr-hm-prediction.html">Validate model predictions</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hypermodr-hm-as-hsi-cube.html">Verify wavelength order when converting a spectral cube</a></li>
+</ul>
+</div>
+<div id="sec-package-hyperspectaculr" class="section level2 unnumbered">
+<h2>hyperspectaculR<a class="anchor" aria-label="anchor" href="#sec-package-hyperspectaculr"><i class="fas fa-link"></i></a>
+</h2>
+<ul>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperspectaculr-hsa-demo-cube.html">A Small Demonstration Cube</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperspectaculr-hsa-spectral-flux.html">Cumulative Spectral Change</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperspectaculr-hsa-event-view.html">Drawing a time series across short and long gaps</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperspectaculr-hsa-display-spec.html">Fix a colour range before comparing spectral frames</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperspectaculr-hsa-response-view.html">How a display limit changes a response map</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperspectaculr-hsa-fusion.html">Multi-Band Spectral Fusion</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperspectaculr-hsa-mandala.html">Radial Spectral Mandala</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperspectaculr-hsa-spectral-gradient.html">RMS Spectral Slope</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperspectaculr-hsa-render-frame.html">Separate clipped from invalid pixels in a spectral display</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperspectaculr-hsa-spectral-density.html">Spectral Density</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperspectaculr-hsa-spectral-quartiles.html">Within-Pixel Spectral Quartiles</a></li>
+</ul>
+</div>
+<div id="sec-package-hyperspectr" class="section level2 unnumbered">
+<h2>hyperspectR<a class="anchor" aria-label="anchor" href="#sec-package-hyperspectr"><i class="fas fa-link"></i></a>
+</h2>
+<ul>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperspectr-hs-grouped-evaluate.html">A held-out group check for spectral classifiers</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperspectr-hs-classify-svm.html">A radial support vector classifier for spectral pixels</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperspectr-hs-classify-rf.html">A random forest for a curved spectral boundary</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperspectr-hs-support.html">A wavelength grid with holes at both ends</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperspectr-hs-transform.html">Apply a Fitted Spectral Transform to Another Cube</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperspectr-hs-dark-correct.html">Apply Dark Current Correction</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperspectr-hs-white-normalize.html">Apply White Reference Normalization</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperspectr-hs-paired-assess.html">Assess paired band differences with daily replication</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperspectr-hs-response-audit.html">Audit the results of a spectral response comparison</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperspectr-hs-calibrate.html">Calibrate Raw HSI Data to Reflectance</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperspectr-hs-predict.html">Check predictions after reloading a spectral classifier</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperspectr-hs-reference-validate.html">Checking a reference correction against a known reflectance</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperspectr-hs-physical.html">Checking a reflectance cube before taking logarithms</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperspectr-hs-response-weights.html">Choose convex weights from instrument and target response curves</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperspectr-hs-response-apply.html">Combine two calibrated bands with known response weights</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperspectr-hs-chromophore-data.html">Compare two synthetic reference curves on a shared grid</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperspectr-hs-band-ratio.html">Compute an Unscaled Spectral Band Ratio</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperspectr-hs-npi.html">Compute Near-Infrared Perfusion Index (NPI)</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperspectr-hs-ndi.html">Compute Normalized Difference Index (General Purpose)</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperspectr-hs-reference-calibrate.html">Compute reflectance and standard uncertainty from matched raw exposures</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperspectr-hs-roi-stats.html">Compute ROI Statistics</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperspectr-hs-continuum-removal.html">Continuum Removal</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperspectr-hs-absorbance.html">Convert Reflectance to Absorbance</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperspectr-hsi-cube.html">Create an HSI Cube Object</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperspectr-hs-roi-polygon.html">Define Polygon ROI</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperspectr-hs-roi-rect.html">Define Rectangular ROI</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperspectr-hs-fix-bad-pixels.html">Detect and Correct Bad Pixels</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperspectr-hs-process.html">Execute a Processing Recipe</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperspectr-hs-endmembers.html">Extract Endmember Spectra from a Cube</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperspectr-hs-simulate-cube.html">Generate a Synthetic HSI Cube for Testing and Examples</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperspectr-hs-example-cube.html">Get Example HSI Cube</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperspectr-hs-forward-response.html">Integrate an instrument response across a spectrum</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperspectr-hs-response-plan.html">Match calibrated bands to a common effective response</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperspectr-hs-msc.html">Multiplicative Scatter Correction</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperspectr-hs-unmix-nnls.html">Nonnegative spectral mixtures checked with nnls</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperspectr-hs-pca.html">PCA on Hyperspectral Cube</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperspectr-hs-paired-protocol.html">Plan paired spectral observations by day</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperspectr-hs-plot-image.html">Plot Single-Band Spatial Image</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperspectr-hs-plot-spectra.html">Plot Spectral Profiles</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperspectr-hs-read-cube.html">Read a Hyperspectral Data Cube from Any Supported Format</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperspectr-hs-read-tivita.html">Read a TIVITA Suite Recording</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperspectr-hs-read-envi.html">Read an ENVI Hyperspectral Image File</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperspectr-hs-resample.html">Resample Spectra to New Wavelength Grid</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperspectr-hs-smooth.html">Savitzky-Golay Spectral Smoothing</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperspectr-scale-colour-wavelength.html">Separating spectral intensity from colour brightness</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperspectr-hs-response-protocol.html">Specify a spectral response comparison before evaluation</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperspectr-hs-sam.html">Spectral angle mapping with an explicit reject option</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperspectr-hs-derivative.html">Spectral Derivative</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperspectr-hs-snv.html">Standard Normal Variate Correction</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperspectr-hs-group-summary.html">Summarize Repeated ROI Measurements with Group-Level Uncertainty</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperspectr-hs-plot-rgb.html">Tracing a colour composite back to its bands</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperspectr-hs-batch.html">Track which spectral summaries are reused on a second pass</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperspectr-hs-beer-lambert.html">Trimming the tails of a fitted spectral fraction</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperspectr-hs-response-validate.html">Two overlapping bands and a moving effective centre</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperspectr-hs-umap.html">Which spectral neighbours survive a UMAP projection?</a></li>
+</ul>
+</div>
+<div id="sec-package-hypervideor" class="section level2 unnumbered">
+<h2>hypervideoR<a class="anchor" aria-label="anchor" href="#sec-package-hypervideor"><i class="fas fa-link"></i></a>
+</h2>
+<ul>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hypervideor-hv-channel.html">Align an auxiliary image with its primary frame (simulation)</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hypervideor-hv-track.html">Audit motion estimates before sampling an image track</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hypervideor-hv-quality-report.html">Balancing included, excluded and unknown samples</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hypervideor-hv-response-map.html">Calculate a response map for a spectral series</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hypervideor-hv-seek.html">Check that a named frame and its index retrieve the same pixel</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hypervideor-hv-reference-block.html">Checking a reference request and propagating scale error (simulation)</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hypervideor-hv-source.html">Describe the source of a spectral sequence</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hypervideor-hv-track-series.html">Follow a tracked region through a spectral series</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hypervideor-hv-events.html">Identify events in a spectral trajectory</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hypervideor-hv-frame-index.html">Inspect a frame index for a spectral series</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hypervideor-hv-plot.html">Inspect a spectral recording with fixed limits</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hypervideor-hv-playhead.html">Keep two independent positions in one image series</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hypervideor-hv-segments.html">Locate segments in a spectral sequence</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hypervideor-hv-viewer.html">Prepare an interactive viewer with fixed intensity limits</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hypervideor-hv-manifest.html">Read a frame manifest without copying the image array</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hypervideor-hv-scan-series.html">Reconstruct elapsed time for irregularly spaced scans</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hypervideor-hv-proposal.html">Recover a proposed displacement from a moving patch</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hypervideor-hv-time-axis.html">Recover irregular intervals from frame ticks</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hypervideor-hv-register.html">Register corresponding points across images</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hypervideor-hv-calibration-audit.html">Separate recording metadata from calibration evidence</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hypervideor-hv-read-block.html">Spectral access</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hypervideor-hv-time-runs.html">Spectral continuity</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hypervideor-hv-walk.html">Stop a frame traversal at a reproducible condition</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hypervideor-hv-roi-series.html">Summarise a fixed region across frames</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hypervideor-hv-sync.html">Synchronise two spectral time axes</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hypervideor-hv-quality-layout.html">Test the orientation of a quality grid with landmarks (simulation)</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/hypervideor-hv-validate-response.html">Validating a response map before summarising peak time</a></li>
+</ul>
+</div>
+<div id="sec-package-libscanr" class="section level2 unnumbered">
+<h2>libscanR<a class="anchor" aria-label="anchor" href="#sec-package-libscanr"><i class="fas fa-link"></i></a>
+</h2>
+<ul>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/libscanr-ls-cluster.html">A silhouette comparison for clusters of spectra</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/libscanr-ls-average-shots.html">Averaging repeated spectra channel by channel</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/libscanr-ls-baseline.html">Baseline Correction</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/libscanr-ls-build-map.html">Build a Spatial Elemental Map</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/libscanr-ls-calibrate.html">Build Calibration Curve</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/libscanr-ls-map-elements.html">Build Maps for Multiple Elements</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/libscanr-ls-plot-loadings.html">Changing the sign of a principal loading vector</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/libscanr-ls-plot-plsda.html">Checking a supervised projection with held-out predictions</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/libscanr-ls-classify.html">Classify spectra on an independent subset</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/libscanr-ls-plsda.html">Compare fitted and cross-validated spectral classifications</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/libscanr-ls-identify-peaks.html">Count competing matches around a spectral peak</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/libscanr-ls-calibration.html">Create a LIBS Calibration Model</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/libscanr-ls-dataset.html">Create a LIBS Dataset</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/libscanr-ls-spectrum.html">Create a LIBS Spectrum Object</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/libscanr-ls-crop.html">Crop Spectral Range</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/libscanr-ls-lod.html">Derive a detection limit from residual variation</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/libscanr-ls-demo-peaks.html">Fictional Peaks for Software Demonstrations</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/libscanr-ls-find-peaks.html">Find Emission Peaks</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/libscanr-ls-gate-optimize.html">Gate Delay Optimisation</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/libscanr-ls-peak-area.html">How the integration window changes a spectral peak area</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/libscanr-ls-normalize.html">Normalise Spectra</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/libscanr-ls-plot-overlay.html">Overlaying spectra before and after peak scaling</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/libscanr-ls-plot-calibration.html">Plot a Calibration Curve</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/libscanr-ls-plot-spectrum.html">Plot a LIBS Spectrum</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/libscanr-ls-plot-region.html">Plot a Spectral Region in Detail</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/libscanr-ls-plot-element-map.html">Plot an Element Map (alias)</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/libscanr-ls-plot-map.html">Plot an Elemental Map</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/libscanr-ls-plot-residuals.html">Plot Calibration Residuals</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/libscanr-ls-plot-map-panel.html">Plot Multi-Element Map Panel</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/libscanr-ls-quantify.html">Quantify Element Concentration</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/libscanr-ls-plot-scree.html">Reconciling a scree plot with cumulative variance</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/libscanr-ls-pca.html">Recover a spectral subspace with two PCA implementations</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/libscanr-ls-simulate-spectrum.html">Simulate a LIBS Spectrum</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/libscanr-ls-smooth.html">Smooth Spectra</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/libscanr-ls-train-classifier.html">Study changes in out-of-bag agreement as a forest grows</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/libscanr-ls-saha-boltzmann.html">Test scale invariance with fictional spectral lines</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/libscanr-ls-plot-pca.html">What scaling changes in a principal component plot</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/libscanr-ls-loq.html">When the quantification limit exceeds the calibration range</a></li>
+</ul>
+</div>
+<div id="sec-package-qupflowr" class="section level2 unnumbered">
+<h2>qupflowR<a class="anchor" aria-label="anchor" href="#sec-package-qupflowr"><i class="fas fa-link"></i></a>
+</h2>
+<ul>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/qupflowr-qp-hsi-validate.html">Check a pixel transform against a known inverse</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/qupflowr-qp-hsi-centres.html">Convert native pixel indices to transformed centres</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/qupflowr-qp-warnings-from-response.html">Count repeated notices without conflating them with cases</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/qupflowr-qp-value-from-state.html">Recover numerical states after a CSV transfer</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/qupflowr-qp-value-fields.html">Represent exceptional numeric values in a text table</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/qupflowr-qp-hsi-mask.html">Round trips between a rectangular mask and a padded canvas</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/qupflowr-qp-value-state.html">Separate missing observations from undefined calculations</a></li>
+</ul>
+</div>
+<div id="sec-package-tivis-r" class="section level2 unnumbered">
+<h2>tivis.r<a class="anchor" aria-label="anchor" href="#sec-package-tivis-r"><i class="fas fa-link"></i></a>
+</h2>
+<ul>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/tivis-r-tivis-read-header.html">Check a binary cube header against the observed file size</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/tivis-r-tivis-read-window.html">Check band order in a partial image read</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/tivis-r-tivis-profile.html">Explicit SpecCube layout and bounded reads</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/tivis-r-tivis-band-coverage.html">Locate gaps in native spectra and count affected region samples</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/tivis-r-tivis-measurement.html">Read a Complete TIVITA Recording</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/tivis-r-tivis-read-cube-profiled.html">Read a TIVITA Cube with Explicit Spectral Evidence</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/tivis-r-tivis-read-cube.html">Read a TIVITA Suite Hyperspectral Cube</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/tivis-r-tivis-calibration-audit.html">Read the separate prerequisites for a quantitative scale</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/tivis-r-tivis-get-wavelengths.html">TIVITA Wavelength Axis</a></li>
+<li><a href="https://cttir.github.io/tutorials/tutorials/spectral-imaging/tivis-r-tivis-map-windows.html">Weight border tiles correctly when averaging a cube</a></li>
+</ul>
+</div>
+</div>
+<button hidden type="button" id="mode-switch" aria-label="Colour mode"></button>
+<style>
+.cttir-mode-button,.cttir-mode-panel button {
+  font: 500 16px/1.35 system-ui,sans-serif !important;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  column-gap: 6px;
+  color: inherit;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  box-sizing: border-box;
+  text-indent: 0;
+  white-space: nowrap;
+}
+.cttir-mode-button {flex-shrink: 0;vertical-align: middle;align-self: center;}
+.cttir-mode-button svg,.cttir-mode-panel svg {
+  display:block;position:static; flex:0 0 20px;width:20px;height:20px;
+  max-width:none;margin:0;color:inherit;
+}
+.cttir-mode-button::after {
+  content: "";border: 4px solid transparent;border-top-color: currentColor;
+  margin-top: 5px;
+}
+.cttir-mode-panel,.cttir-mode-float {
+  font-size: 16px;
+  border:1px solid #8797a8;
+  color:#212121;
+  background:#fafafa;
+  position:fixed;
+  margin:0;
+  z-index:10001;
+  border-radius:8px;
+  box-shadow:0 4px 16px #0e233221;
+}
+.cttir-mode-panel {width:164px;max-width:95vw;max-height:92vh;overflow:auto;padding:4px;}
+.cttir-mode-panel[hidden] {display:none!important;}
+.cttir-mode-float {right:14px;bottom:18px;}
+.cttir-mode-panel[data-scheme=dark],.cttir-mode-float[data-scheme=dark] {
+  background:#212121;color:#fafafa;
+}
+.cttir-mode-panel button {
+  width:100%;justify-content:flex-start;column-gap:10px;padding:8px 12px;
+}
+.cttir-mode-panel button:hover,.cttir-mode-button:hover {box-shadow:inset 0 0 0 2px #7896b3;}
+.cttir-mode-panel button[aria-pressed=true] {color:white;background:#155eab;}
+.cttir-mode-panel button[aria-pressed=true]::after {content:"✓";margin-left:auto;}
+.cttir-mode-button:focus-visible,.cttir-mode-panel button:focus-visible {outline:2px solid currentColor;outline-offset:-3px;}
+.cttir-mode-ready .quarto-color-scheme-toggle,.cttir-mode-ready #dark-mode-toggle {display:none!important;}
+@media print {.cttir-mode-panel,.cttir-mode-button {display:none!important;}}
+</style>
+<script>
+(() => {
+  function prepare() {
+    if (document.querySelector('.cttir-mode-button')) return;
+    const quarto = document.querySelector('.quarto-color-scheme-toggle');
+    const original = quarto || document.querySelector('#mode-switch,#dark-mode-toggle,#lightswitch');
+    if (!original) return;
+    const os = window.matchMedia('(prefers-color-scheme: dark)');
+    const label = {light:'Light', dark:'Dark', auto:'Auto'};
+    const glyphs = {
+      light:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>',
+      dark:'<path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/>',
+      auto:'<circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/>'
+    };
+    const icon = key => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+glyphs[key]+'</svg>';
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'cttir-mode-button';
+    toggle.id = 'dropdown-lightswitch';
+    toggle.setAttribute('aria-expanded','false');
+    toggle.setAttribute('aria-controls','cttir-mode-panel');
+    const panel = document.createElement('div');
+    panel.className = panel.id = 'cttir-mode-panel';
+    panel.hidden = true;
+    panel.setAttribute('role','group');
+    panel.setAttribute('aria-label','Colour mode');
+    const fixed = !original.closest('.navbar') && original.id !== 'lightswitch';
+    if (fixed) {
+      toggle.classList.add('cttir-mode-float');
+      document.body.append(toggle);
+    } else original.before(toggle);
+    original.hidden = true;
+    document.body.append(panel);
+    document.documentElement.classList.add('cttir-mode-ready');
+    let mode = 'auto';
+    try {
+      const value = localStorage.getItem('theme');
+      if (Object.hasOwn(label,value)) mode = value;
+    } catch (_) {}
+    function apply() {
+      const scheme = mode === 'auto' ? (os.matches ? 'dark' : 'light') : mode;
+      if (quarto) {
+        const dark = document.body.classList.contains('quarto-dark');
+        if ((scheme === 'dark') !== dark && window.quartoToggleColorScheme) {
+          try { window.quartoToggleColorScheme(); } catch (_) {}
+        }
+      } else if (original.id === 'dark-mode-toggle') {
+        document.body.classList.remove('colorscheme-auto','colorscheme-dark','colorscheme-light');
+        document.body.classList.add('colorscheme-'+scheme);
+      } else document.documentElement.dataset.theme = scheme;
+      toggle.title = 'Colour mode, '+label[mode];
+      toggle.setAttribute('aria-label',toggle.title);
+      toggle.innerHTML = icon(mode);
+      panel.dataset.scheme = toggle.dataset.scheme = scheme;
+      for (const option of panel.children) {
+        const on = option.dataset.bsThemeValue === mode;
+        option.setAttribute('aria-pressed',String(on));
+        option.classList.toggle('active',on);
+      }
+    }
+    function close(focus) {
+      panel.hidden = true;
+      toggle.setAttribute('aria-expanded','false');
+      if (focus) toggle.focus({preventScroll:true});
+    }
+    for (const key of Object.keys(label)) {
+      const item = document.createElement('button');
+      item.type = 'button';
+      item.dataset.bsThemeValue = key;
+      item.innerHTML = icon(key)+label[key];
+      item.onclick = () => {
+        mode = key;
+        try { localStorage.setItem('theme',key); } catch (_) {}
+        close(true);
+        apply();
+      };
+      panel.append(item);
+    }
+    function place() {
+      if (panel.hidden) return;
+      const r = toggle.getBoundingClientRect();
+      panel.style.left = Math.max(6,Math.min(innerWidth-panel.offsetWidth-6,r.right-panel.offsetWidth))+'px';
+      panel.style.top = Math.max(6,r.bottom+panel.offsetHeight+12 > innerHeight ?
+        r.top-panel.offsetHeight-4 : r.bottom+4)+'px';
+    }
+    toggle.onclick = e => {
+      e.stopPropagation();
+      if (!panel.hidden) return close(true);
+      panel.hidden = false;
+      toggle.setAttribute('aria-expanded','true');
+      place();
+      panel.querySelector('.active').focus({preventScroll:true});
+    };
+    panel.onkeydown = e => {
+      if (e.key === 'Escape') { e.preventDefault(); close(true); }
+      if (e.key === 'Tab') close(true);
+      if (['ArrowDown','ArrowUp'].includes(e.key)) {
+        e.preventDefault();
+        const i = Array.from(panel.children).indexOf(document.activeElement);
+        panel.children[(i+(e.key==='ArrowDown'?1:2))%3].focus();
+      }
+    };
+    document.addEventListener('pointerdown', e => {
+      if (!panel.hidden && !panel.contains(e.target) && !toggle.contains(e.target)) close(false);
+    });
+    window.addEventListener('resize',place);
+    document.addEventListener('scroll',place,true);
+    os.addEventListener('change',()=> { if(mode==='auto') apply(); });
+    apply();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',prepare);
+  else prepare();
+})();
+</script><!-- Offer only downloads produced and inventoried by this build. --><script>
+  document.addEventListener("DOMContentLoaded", async function () {
+    var source = document.getElementById("book-source");
+    var extra = source && source.closest(".book-extra");
+    if (!extra) return;
+    try {
+      var response = await fetch("downloads.json");
+      if (!response.ok) return;
+      var files = await response.json();
+      // Chapter downloads come from the shared panel under each chapter title.
+      var candidates = [
+        ["hyperspectral-imaging-in-r.pdf", "Entire book (PDF)"],
+        ["hyperspectral-imaging-in-r.epub", "Entire book (EPUB)"]
+      ];
+      var available = candidates.filter(function (item) { return files.includes(item[0]); });
+      if (!available.length) return;
+      var wrap = document.createElement("div");
+      wrap.className = "book-downloads";
+      var heading = document.createElement("h6");
+      heading.textContent = "Downloads";
+      wrap.appendChild(heading);
+      var list = document.createElement("ul");
+      list.className = "list-unstyled";
+      available.forEach(function (item) {
+        var li = document.createElement("li");
+        var link = document.createElement("a");
+        link.href = item[0]; link.textContent = item[1];
+        li.appendChild(link); list.appendChild(li);
+      });
+      wrap.appendChild(list);
+      extra.parentNode.insertBefore(wrap, extra);
+    } catch (error) {
+      // An unavailable inventory means there are no verified download links.
+    }
+  });
+</script><!-- Footer attribution --><div class="bookdown-attribution">
+  This book was built by the <a href="https://bookdown.org/"><strong>bookdown</strong></a> R package.
+</div>
+
+<nav aria-label="Publication information" class="publication-links"><p><a href="https://cttir.github.io/hyperspectral-imaging-in-r/sec-00-impressum.html">Book imprint</a> · <a href="https://cttir.github.io/website/impressum/">Legal notice (German)</a> · <a href="https://cttir.github.io/website/datenschutz/">Privacy policy (German)</a> · <a href="https://cttir.github.io/hyperspectral-imaging-in-r/sec-00-impressum.html#vg-wort">VG WORT and privacy</a></p></nav><div class="chapter-nav">
+<div class="prev"><a href="sec-ch-06-prediction-in-an-independent-acquisition-series.html"><span class="header-section-number">6</span> Prediction in an independent acquisition series</a></div>
+<div class="next"><a href="sec-colophon.html">Colophon</a></div>
+</div></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
+    <nav id="toc" data-toggle="toc" aria-label="On this page"><h2>On this page</h2>
+      <ul class="nav navbar-nav">
+<li><a class="nav-link" href="#sec-resources">Tutorial index</a></li>
+<li><a class="nav-link" href="#sec-package-cuvis-r">cuvis.r</a></li>
+<li><a class="nav-link" href="#sec-package-hyperannotatr">hyperannotatR</a></li>
+<li><a class="nav-link" href="#sec-package-hyperloom">hyperloom</a></li>
+<li><a class="nav-link" href="#sec-package-hypermodr">hypermodR</a></li>
+<li><a class="nav-link" href="#sec-package-hyperspectaculr">hyperspectaculR</a></li>
+<li><a class="nav-link" href="#sec-package-hyperspectr">hyperspectR</a></li>
+<li><a class="nav-link" href="#sec-package-hypervideor">hypervideoR</a></li>
+<li><a class="nav-link" href="#sec-package-libscanr">libscanR</a></li>
+<li><a class="nav-link" href="#sec-package-qupflowr">qupflowR</a></li>
+<li><a class="nav-link" href="#sec-package-tivis-r">tivis.r</a></li>
+</ul>
+
+      <div class="book-extra">
+        <ul class="list-unstyled">
+<li><a id="book-source" href="https://github.com/CTTIR/hyperspectral-imaging-in-r/blob/main/90-tutorials.Rmd">View source <i class="fab fa-github"></i></a></li>
+          <li><a id="book-edit" href="https://github.com/CTTIR/hyperspectral-imaging-in-r/edit/main/90-tutorials.Rmd">Edit this page <i class="fab fa-github"></i></a></li>
+        </ul>
+</div>
+    </nav>
+</div>
+
+</div>
+</div> <!-- .container -->
+
+<footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>"<strong>Hyperspectral Imaging in R</strong>: Image Calibration and Spectral Prediction" was written by R. Heller. It was last built on 2026-12-21.</p>
+  </div>
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>
+  </div>
+
+</div></div>
+</footer>
+</body>
+</html>

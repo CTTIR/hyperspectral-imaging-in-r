@@ -1,0 +1,7 @@
+cube <- outer(outer(10*(1:4),1:3,"+"),100*(1:5),"+")
+w <- c(700,650,600,550,500)
+j <- order(w)
+out <- data.frame(Nm=w[j], Band=j, Aligned=cube[2,3,j], Unsorted=cube[2,3,])
+stopifnot(out$Aligned[1]==523,sum(out$Aligned==out$Unsorted)==1)
+print(out)
+write.csv(out,"C1.csv",row.names=FALSE)

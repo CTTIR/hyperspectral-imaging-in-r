@@ -1,0 +1,12 @@
+/.Rhistory
+/.RData
+/.Rproj.user/
+/_bookdown_files/
+/hyperspectral-imaging-in-r.Rmd
+/hyperspectral-imaging-in-r.knit.md
+/hyperspectral-imaging-in-r.html
+*.log
+*.aux
+*.tex.tmp
+__pycache__/
+.Rproj.user

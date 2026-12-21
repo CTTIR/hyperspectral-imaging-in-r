@@ -1,0 +1,94 @@
+# Separating specimens before selecting bands {#sec-ch-05-separating-specimens-before-selecting-bands}
+
+<!-- page-provenance:start -->
+::: {.page-provenance}
+*R. Heller · Date: 2026-12-21 · Last changed: 2026-12-21*
+:::
+<!-- page-provenance:end -->
+
+Three spectra were obtained from each of eight specimens. Two spectra per specimen were used for model development and the remaining spectrum for assessment. Under this allocation every test specimen was represented during model development. The number of test spectra alone did not reveal the overlap.
+
+For comparison two entire specimens were withheld. In this case only six spectra were available for the test. The effective number of new specimens increased from zero to two. The identifiers in the two subsets were compared directly. It would also have been possible to withhold an entire acquisition date if application to a new date had been the primary objective.
+
+Selection of wavelengths, estimation of scaling parameters and tuning of the model require the same separation. If any of these steps includes the withheld spectra, a subsequent split of the transformed matrix does not recover the intended validation sample.
+
+## Calculation in R {#sec-ch-05-separating-specimens-before-selecting-bands-calculation}
+
+```r
+specimen <- rep(1:8,each=3)
+visit <- rep(1:3,8)
+audit <- function(test) {
+  x <- unique(specimen[test])
+  y <- unique(specimen[!test])
+  c(Spectra=sum(test),Shared=length(intersect(x,y)),New=length(setdiff(x,y)))
+}
+out <- data.frame(Split=1:2,rbind(audit(visit==3),audit(specimen>6)))
+stopifnot(out$Shared[2]==0,out$New[2]==2)
+print(out)
+```
+
+| Split | Spectra | Shared | New |
+| ---: | ---: | ---: | ---: |
+| 1 | 8 | 8 | 0 |
+| 2 | 6 | 0 | 2 |
+
+```{=html}
+<div class="measurement" data-lab="5" data-section="C5"></div>
+```
+
+## Examining the allocation in hypermodR {#sec-ch-05-separating-specimens-before-selecting-bands-comparison}
+
+Grouping by subject is specified when the task is defined. The example records the component assignment of 96 observations. Component numbers serve as identifiers. The displayed quantiles describe their numerical coding and will change upon renumbering. The allocation itself can be assessed by tabulating subject identifiers against folds and verifying that a given subject occurs on only one side of each split.
+
+```{=html}
+<p class="lab-links"><a href="labs/5/calculation.R" download>Calculation in R</a> · <a href="labs/5/example.R" download>Complete R script</a> · <a href="labs/5/observations.csv" download>Data</a> · <a href="labs/5/comparison.csv" download>Results</a> · <a href="labs/5/comparison.png" download>Figure</a></p>
+```
+
+```r
+library(hypermodR)
+set.seed(2026)
+data <- hm_example()
+task <- hm_task("response", "regression", "spectrum", "subject_id")
+result <- hm_split(data, task, folds = 3L, inner_folds = 2L, seed = 7L)
+
+# Keep a numeric extract of the result for the comparison.
+field <- result$component
+v <- as.numeric(field)
+dat <- data.frame(Index = seq_along(v), Value = v)
+dat <- dplyr::filter(dat, is.finite(Value))
+prob <- seq(0, 1, by = 0.1)
+tab <- data.frame(Percent = round(100 * prob),
+  Linear = as.numeric(quantile(dat$Value, prob, type = 7)),
+  Observed = as.numeric(quantile(dat$Value, prob, type = 1)))
+tab$AtOrBelow <- ecdf(dat$Value)(tab$Linear)
+stopifnot(isTRUE(all.equal(tab$Linear[6], median(dat$Value))))
+print(tab, row.names = FALSE)
+```
+
+| Percent | Linear | Observed | AtOrBelow |
+| --- | ---: | ---: | ---: |
+| 0 | 1 | 1 | 0.083333 |
+| 10 | 9 | 9 | 0.16667 |
+| 20 | 17 | 17 | 0.25 |
+| 30 | 25 | 25 | 0.33333 |
+| 40 | 33 | 33 | 0.41667 |
+| 50 | 45 | 41 | 0.5 |
+| 60 | 57 | 57 | 0.66667 |
+| 70 | 65 | 65 | 0.75 |
+| 80 | 73 | 73 | 0.83333 |
+| 90 | 81 | 81 | 0.91667 |
+| 100 | 89 | 89 | 1 |
+
+![Examining the allocation in hypermodR. The rows correspond to the preceding comparison table.](images/5.png){width=84%}
+
+The [complete R script](https://github.com/CTTIR/hyperspectral-imaging-in-r/blob/main/labs/5/example.R) includes the data preparation and plotting commands. See also [Plan grouped resampling · hypermodR](https://cttir.github.io/tutorials/tutorials/spectral-imaging/hypermodr-hm-split.html).
+
+## Exercise {#sec-ch-05-separating-specimens-before-selecting-bands-exercise}
+
+**What if the two test specimens share an acquisition date with the others?**
+
+Assign the first four specimens to the first day and the remaining four to the second day. Holding out specimens seven and eight leaves specimens five and six from the same day in the development sample. To assess transfer to the second day, retain all four specimens from that day. This changes the size of the development sample and the population to which the comparison refers.
+
+## For reviewers {#sec-ch-05-separating-specimens-before-selecting-bands-review}
+
+At which stage were the normalisation parameters and the selected bands estimated? If cross-validation was used to select the model, request the assignments for both the inner and outer comparisons. Several positions from a common specimen should retain their common identifier throughout.

@@ -1,0 +1,24 @@
+book_filename: "hyperspectral-imaging-in-r"
+delete_merged_file: true
+language:
+  ui:
+    chapter_name: "Chapter "
+output_dir: "docs"
+new_session: no
+before_chapter_script: "_common.R"
+rmd_subdir: true
+rmd_files:
+  - 'index.Rmd'
+  - '00-impressum.Rmd'
+  - '00-about-the-author.Rmd'
+  - '00-laboratory.Rmd'
+  - '_part-one.Rmd'
+  - 'chapters/01-identifying-a-spectrum-in-an-image-cube.Rmd'
+  - 'chapters/02-dark-and-white-reference-measurements.Rmd'
+  - 'chapters/03-comparing-band-images-on-a-common-scale.Rmd'
+  - '_part-two.Rmd'
+  - 'chapters/04-a-change-in-reference-during-acquisition.Rmd'
+  - 'chapters/05-separating-specimens-before-selecting-bands.Rmd'
+  - 'chapters/06-prediction-in-an-independent-acquisition-series.Rmd'
+  - '90-tutorials.Rmd'
+  - '95-colophon.Rmd'

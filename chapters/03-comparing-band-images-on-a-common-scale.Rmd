@@ -1,0 +1,91 @@
+# Comparing band images on a common scale {#sec-ch-03-comparing-band-images-on-a-common-scale}
+
+<!-- page-provenance:start -->
+::: {.page-provenance}
+*R. Heller · Date: 2026-12-21 · Last changed: 2026-12-21*
+:::
+<!-- page-provenance:end -->
+
+Two band images differed by a factor of two at each of six pixels. If the minimum and maximum of each image are assigned to the two ends of the same colour scale, the two images are indistinguishable. A common scale retains the difference. Inspection of the numerical values is particularly useful in areas in which the colour scale is saturated.
+
+In the example, the difference between adjacent pixels increased from 0.05 to 0.10. The order of the pixels was retained. Comparison of the two rank distributions or calculation of their correlation would provide little information on the magnitude of the change. Comparing the signal at predefined positions permits assessment of the scale as well as of the order.
+
+The common limits were chosen before displaying the two images. An individual scale may be useful for locating a feature within an image. If used, its limits should accompany the image. An image with uniform intensity has no range for this transformation.
+
+## Calculation in R {#sec-ch-03-comparing-band-images-on-a-common-scale-calculation}
+
+```r
+a <- matrix((1:6)/20,2,3)
+b <- 2*a
+scale01 <- function(x) (x-min(x))/diff(range(x))
+out <- data.frame(Pixel=1:6, A=c(a), B=c(b), LocalA=c(scale01(a)),
+                  LocalB=c(scale01(b)))
+stopifnot(all(out$LocalA==out$LocalB),all(out$B==2*out$A))
+print(out)
+```
+
+| Pixel | A | B | LocalA | LocalB |
+| ---: | ---: | ---: | ---: | ---: |
+| 1 | 0.05 | 0.1 | 0 | 0 |
+| 2 | 0.1 | 0.2 | 0.2 | 0.2 |
+| 3 | 0.15 | 0.3 | 0.4 | 0.4 |
+| 4 | 0.2 | 0.4 | 0.6 | 0.6 |
+| 5 | 0.25 | 0.5 | 0.8 | 0.8 |
+| 6 | 0.3 | 0.6 | 1 | 1 |
+
+```{=html}
+<div class="measurement" data-lab="3" data-section="C3"></div>
+```
+
+## A comparison of image strips {#sec-ch-03-comparing-band-images-on-a-common-scale-comparison}
+
+The image obtained with hyperannotatR was divided into eight strips. In the first and last strips the means were approximately minus 0.445 and minus 0.446, respectively. Within each strip considerable variation can be concealed by a similar mean. Compare the dispersion within the strips with the difference between their means and inspect the underlying positions before attributing the difference to acquisition.
+
+```{=html}
+<p class="lab-links"><a href="labs/3/calculation.R" download>Calculation in R</a> · <a href="labs/3/example.R" download>Complete R script</a> · <a href="labs/3/observations.csv" download>Data</a> · <a href="labs/3/comparison.csv" download>Results</a> · <a href="labs/3/comparison.png" download>Figure</a></p>
+```
+
+```r
+library(hyperannotatR)
+set.seed(2026)
+img <- at_example_image("cube")
+v <- at_band_view(img, "normalized_difference", bands = c(30,10))
+z <- at_tile(img, bands = c(30,10))
+dat <- data.frame(row = as.vector(row(z[,,1])), col = as.vector(col(z[,,1])),
+                  A = as.vector(z[,,1]), B = as.vector(z[,,2]), index = as.vector(v))
+ref <- with(dat,(A-B)/(A+B))
+stopifnot(max(abs(ref - dat$index), na.rm = TRUE) < 1e-6)
+dat$strip <- ceiling(dat$row/16)
+tab <- dplyr::summarise(dplyr::group_by(dat, strip), Mean = mean(index,na.rm=TRUE),
+                        Spread = sd(index,na.rm=TRUE))
+fig <- ggplot2::ggplot(dat,ggplot2::aes(col,-row,fill=index)) +
+  ggplot2::geom_raster() + ggplot2::coord_equal() +
+  ggplot2::scale_fill_viridis_c(option = "B") + ggplot2::theme_void()
+ggplot2::ggsave("detail.png", fig, width = 8, height = 4.8, dpi = 130, bg = "white")
+print(tab, row.names = FALSE)
+```
+
+| strip | Mean | Spread |
+| --- | ---: | ---: |
+| 1 | -0.44491 | 0.013798 |
+| 2 | -0.46783 | 0.055574 |
+| 3 | -0.48663 | 0.069323 |
+| 4 | -0.3972 | 0.26374 |
+| 5 | -0.14233 | 0.506 |
+| 6 | -0.23417 | 0.44489 |
+| 7 | -0.44556 | 0.014116 |
+| 8 | -0.44555 | 0.01425 |
+
+![A comparison of image strips. The rows correspond to the preceding comparison table.](images/3.png){width=84%}
+
+The [complete R script](https://github.com/CTTIR/hyperspectral-imaging-in-r/blob/main/labs/3/example.R) includes the data preparation and plotting commands. See also [Reconstructing a band index one strip at a time · hyperannotatR](https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperannotatr-at-band-view.html).
+
+## Exercise {#sec-ch-03-comparing-band-images-on-a-common-scale-exercise}
+
+**Can a single extreme value alter an entire image?**
+
+Replace the largest value in the second image by six. None of the other five intensities changes. With separate limits their colours now occupy a much smaller part of the scale. In contrast, the values in the first image have retained their original distribution. Reconstruct the colour assigned to the third pixel with and without the extreme value and state the limits used in each calculation.
+
+## For reviewers {#sec-ch-03-comparing-band-images-on-a-common-scale-review}
+
+Check the limits used in the colour key and the numerical transformation preceding display. Were the same limits used for the images being compared? A clipped colour and a missing measurement should remain distinguishable in the figure and the exported matrix.

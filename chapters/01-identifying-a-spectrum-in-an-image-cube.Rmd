@@ -1,0 +1,125 @@
+# Identifying a spectrum in an image cube {#sec-ch-01-identifying-a-spectrum-in-an-image-cube}
+
+<!-- page-provenance:start -->
+::: {.page-provenance}
+*R. Heller · Date: 2026-12-21 · Last changed: 2026-12-21*
+:::
+<!-- page-provenance:end -->
+
+An image comprised four rows, three columns and five spectral bands. To identify a transposition of the first two dimensions, a different contribution was assigned to the row, column and band number. The value 523 was thus located in row 2 and column 3 of the fifth band. The numerical coding serves solely to identify the origin of each value.
+
+The order of the wavelengths was reversed on storage. Sorting the five wavelengths independently of the array retains the length and range of the wavelength vector. Nevertheless, four of the five bands are subsequently assigned to an incorrect wavelength. The median wavelength is unchanged. An inspection limited to the centre of the spectrum would fail to identify this error.
+
+For a new acquisition compare a pixel spectrum with the value at the same position in several individual band images. Record the order in which the indices are given. An image viewer may display the horizontal position before the vertical position.
+
+## Calculation in R {#sec-ch-01-identifying-a-spectrum-in-an-image-cube-calculation}
+
+```r
+cube <- outer(outer(10*(1:4),1:3,"+"),100*(1:5),"+")
+w <- c(700,650,600,550,500)
+j <- order(w)
+out <- data.frame(Nm=w[j], Band=j, Aligned=cube[2,3,j], Unsorted=cube[2,3,])
+stopifnot(out$Aligned[1]==523,sum(out$Aligned==out$Unsorted)==1)
+print(out)
+```
+
+| Nm | Band | Aligned | Unsorted |
+| ---: | ---: | ---: | ---: |
+| 500 | 5 | 523 | 123 |
+| 550 | 4 | 423 | 223 |
+| 600 | 3 | 323 | 323 |
+| 650 | 2 | 223 | 423 |
+| 700 | 1 | 123 | 523 |
+
+```{=html}
+<div class="measurement" data-lab="1" data-section="C1"></div>
+```
+
+## Reading the bands with hyperspectR {#sec-ch-01-identifying-a-spectrum-in-an-image-cube-comparison}
+
+Each of the eleven planes in the example contains 100 values. Their means increase from approximately 0.050 in the first plane to 0.699 in the last plane. The individual spectra can be recovered by retaining the first two indices and varying the third. The plane summaries average over these positions. Similar means are compatible with marked differences in individual spectra.
+
+```{=html}
+<p class="lab-links"><a href="labs/1/calculation.R" download>Calculation in R</a> · <a href="labs/1/example.R" download>Complete R script</a> · <a href="labs/1/observations.csv" download>Data</a> · <a href="labs/1/comparison.csv" download>Results</a> · <a href="labs/1/comparison.png" download>Figure</a></p>
+```
+
+```r
+library(hyperspectR)
+set.seed(2026)
+hdr_path <- hs_example_files()
+result <- hs_read_cube(hdr_path, verbose = FALSE)
+
+# Keep a numeric extract of the result for the comparison.
+field <- result$data
+dims <- dim(field)
+last <- dims[length(dims)]
+z <- matrix(as.numeric(field), ncol = last)
+pick <- unique(round(seq(1, last, length.out = min(12, last))))
+z <- z[, pick, drop = FALSE]
+z[!is.finite(z)] <- NA_real_
+good <- colSums(!is.na(z)) > 0
+z <- z[, good, drop = FALSE]
+pick <- pick[good]
+dat <- data.frame(Index = rep(seq_len(nrow(z)), length(pick)),
+                  Plane = rep(pick, each = nrow(z)), Value = as.vector(z))
+tab <- data.frame(Plane = pick, Count = colSums(!is.na(z)),
+                  Mean = matrixStats::colMeans2(z, na.rm = TRUE),
+                  Median = matrixStats::colMedians(z, na.rm = TRUE),
+                  Peak = matrixStats::colMaxs(z, na.rm = TRUE))
+stopifnot(isTRUE(all.equal(tab$Mean, unname(colMeans(z, na.rm = TRUE)))))
+
+# Explore each position before reducing the data to one number per plane.
+# cap the number of row positions used in the display only
+x_count <- nrow(z)
+show_rows <- unique(round(seq(1, x_count, length.out = min(180L, x_count))))
+tiles <- dat[dat$Index %in% show_rows, ]
+tiles$Position <- match(tiles$Index, show_rows)
+tiles$Band <- match(tiles$Plane, pick)
+summary_map <- ggplot2::ggplot(tiles,
+  ggplot2::aes(x = Band, y = Position, fill = Value)) +
+  ggplot2::geom_raster() + ggplot2::scale_y_reverse() +
+  ggplot2::scale_x_continuous(breaks = seq_along(pick), labels = pick) +
+  ggplot2::scale_fill_viridis_c(na.value = "#CBD3DD") +
+  ggplot2::labs(x = "Selected index", y = "Displayed row") +
+  ggplot2::theme_minimal()
+print(summary_map)
+# Check coverage and centre each plane independently.
+residual <- sweep(z, 2, tab$Median, FUN = "-")
+spread <- matrixStats::colMads(z, na.rm = TRUE, constant = 1)
+print(data.frame(Plane = pick, Missing = x_count - tab$Count,
+                 MedianAbsoluteDeviation = spread))
+stopifnot(max(abs(matrixStats::colMedians(residual, na.rm = TRUE))) <
+          1e-8 * max(1, abs(tab$Peak)))
+if (interactive() && requireNamespace("plotly", quietly = TRUE)) {
+  print(plotly::ggplotly(summary_map))
+}
+print(tab, row.names = FALSE)
+```
+
+| Plane | Count | Mean | Median | Peak |
+| --- | ---: | ---: | ---: | ---: |
+| 1 | 100 | 0.050325 | 0.050898 | 0.072866 |
+| 2 | 100 | 0.13562 | 0.13091 | 0.20687 |
+| 3 | 100 | 0.27859 | 0.27605 | 0.40318 |
+| 4 | 100 | 0.41054 | 0.41121 | 0.50095 |
+| 5 | 100 | 0.50056 | 0.49944 | 0.55947 |
+| 6 | 100 | 0.55547 | 0.55453 | 0.58124 |
+| 7 | 100 | 0.58914 | 0.59026 | 0.61184 |
+| 8 | 100 | 0.6171 | 0.61707 | 0.63685 |
+| 9 | 100 | 0.64702 | 0.64711 | 0.67821 |
+| 10 | 100 | 0.67455 | 0.67624 | 0.70785 |
+| 11 | 100 | 0.69871 | 0.69947 | 0.72602 |
+
+![Reading the bands with hyperspectR. The rows correspond to the preceding comparison table.](images/1.png){width=84%}
+
+The [complete R script](https://github.com/CTTIR/hyperspectral-imaging-in-r/blob/main/labs/1/example.R) includes the data preparation and plotting commands. See also [Read a Hyperspectral Data Cube from Any Supported Format · hyperspectR](https://cttir.github.io/tutorials/tutorials/spectral-imaging/hyperspectr-hs-read-cube.html).
+
+## Exercise {#sec-ch-01-identifying-a-spectrum-in-an-image-cube-exercise}
+
+**How can the order of the axes be recovered?**
+
+Read the value at row 3 and column 2 in the first stored plane. It amounts to 132. Interchanging these two indices gives 123. A test at row 2 and column 2 would yield the same result after transposition. A useful test therefore includes positions away from the diagonal and planes away from the centre of the wavelength range. Retain the expected value with the import procedure.
+
+## For reviewers {#sec-ch-01-identifying-a-spectrum-in-an-image-cube-review}
+
+Compare the reported wavelengths with the order of the planes after import. How were excluded bands identified and was the same selection applied to the reference measurements? A check of the number of bands alone cannot identify a change in their order.

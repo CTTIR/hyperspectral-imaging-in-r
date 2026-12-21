@@ -1,0 +1,46 @@
+---
+title: "Hyperspectral Imaging in R"
+subtitle: "Image Calibration and Spectral Prediction"
+author: "R. Heller"
+date: "2026-12-21"
+site: bookdown::bookdown_site
+documentclass: book
+classoption: [oneside, openany]
+github-repo: "CTTIR/hyperspectral-imaging-in-r"
+url: https://cttir.github.io/hyperspectral-imaging-in-r/
+description: "Image Calibration and Spectral Prediction. Six worked examples with data, code and independent checks."
+cover-image: "images/cover.png"
+---
+
+# Welcome! {#sec-index .unnumbered}
+
+<!-- page-provenance:start -->
+::: {.page-provenance}
+*R. Heller · Date: 2026-12-21 · Last changed: 2026-12-21*
+:::
+<!-- page-provenance:end -->
+
+<a href="https://cttir.github.io/hyperspectral-imaging-in-r/"><img src="images/cover.png" width="250" align="right" alt="Hyperspectral Imaging in R cover" class="cover" /></a> Welcome to **Hyperspectral Imaging in R**.
+
+A ratio of 0.50 increased to 0.60 between two assessments of a spectrum. The signal recorded for the specimen had remained unchanged. In this example the difference could be attributed to the white reference used in the second calculation.
+
+The HyperLoom examples follow the order of the wavelengths, the allocation of reference measurements and the separation of spectra from different specimens. In the last chapter, a series acquired under changed conditions is retained for an independent assessment of the model.
+
+## How to use this book {#sec-reading .unnumbered}
+
+Each chapter begins with a calculation that can be repeated in a new R session. A second example examines the corresponding result in a larger dataset or with a different measurement procedure. Its table, figure and script refer to the same observations. The exercise at the end of the chapter can be answered independently of the packages.
+
+The [laboratory guide](#sec-laboratory) lists the software and data sources. The [tutorial index](#sec-resources) links to the 260 related examples in the CTTIR collection.
+
+## Chapters {#sec-overview .unnumbered}
+
+1. [Identifying a spectrum in an image cube](#sec-ch-01-identifying-a-spectrum-in-an-image-cube)
+2. [Dark and white reference measurements](#sec-ch-02-dark-and-white-reference-measurements)
+3. [Comparing band images on a common scale](#sec-ch-03-comparing-band-images-on-a-common-scale)
+4. [A change in reference during acquisition](#sec-ch-04-a-change-in-reference-during-acquisition)
+5. [Separating specimens before selecting bands](#sec-ch-05-separating-specimens-before-selecting-bands)
+6. [Prediction in an independent acquisition series](#sec-ch-06-prediction-in-an-independent-acquisition-series)
+
+## Open source repository {#sec-repository .unnumbered}
+
+This book was written in R Markdown and rendered with [bookdown](https://bookdown.org/). The [book sources](https://github.com/CTTIR/hyperspectral-imaging-in-r) include the scripts and tables. See also the [methods reference](https://cttir.github.io/methods-in-r/) and the other [CTTIR books](https://cttir.github.io/website/books/).

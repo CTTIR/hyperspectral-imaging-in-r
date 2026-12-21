@@ -1,0 +1,83 @@
+# A change in reference during acquisition {#sec-ch-04-a-change-in-reference-during-acquisition}
+
+<!-- page-provenance:start -->
+::: {.page-provenance}
+*R. Heller · Date: 2026-12-21 · Last changed: 2026-12-21*
+:::
+<!-- page-provenance:end -->
+
+The same object was imaged on six occasions. After the third acquisition the illumination was reduced. The difference between the dark and white signals decreased from 480 to 400 units. The corresponding change in the sample signal was half as large. With an appropriate reference, the ratio was 0.50 throughout the series.
+
+Use of the first white reference for all six acquisitions suggested a decrease in the second half of the series. Conversely, use of the last reference for the entire series increased the estimate for the first three acquisitions. Both analyses produced an apparent temporal change in a constant object. The time of the change could be identified by comparing acquisition and reference records.
+
+A file may contain an exposure time and a wavelength vector without identifying the reference used for a particular frame. Before combining several files, examine whether an appropriate reference can be assigned at the level at which acquisition settings were changed.
+
+## Calculation in R {#sec-ch-04-a-change-in-reference-during-acquisition-calculation}
+
+```r
+series <- rep(1:2,each=3)
+w <- c(490,410)[series]
+x <- c(250,210)[series]
+out <- data.frame(Frame=1:6, Signal=x, Matched=(x-10)/(w-10),
+                  First=(x-10)/480, Last=(x-10)/400)
+stopifnot(length(unique(out$Matched))==1, diff(range(out$First))>.08)
+print(out)
+```
+
+| Frame | Signal | Matched | First | Last |
+| ---: | ---: | ---: | ---: | ---: |
+| 1 | 250 | 0.5 | 0.5 | 0.6 |
+| 2 | 250 | 0.5 | 0.5 | 0.6 |
+| 3 | 250 | 0.5 | 0.5 | 0.6 |
+| 4 | 210 | 0.5 | 0.41667 | 0.5 |
+| 5 | 210 | 0.5 | 0.41667 | 0.5 |
+| 6 | 210 | 0.5 | 0.41667 | 0.5 |
+
+```{=html}
+<div class="measurement" data-lab="4" data-section="C4"></div>
+```
+
+## What is recorded in the file? {#sec-ch-04-a-change-in-reference-during-acquisition-comparison}
+
+The acquisition file supplied by tivis.r is opened with hypervideoR. The presence of an exposure setting can be established from the file. The calibration assessment remains unverified. In the accompanying table, availability refers to each individual field. The verification indicator refers to the recording as a whole and is repeated for each field. These four entries describe a single assessment.
+
+```{=html}
+<p class="lab-links"><a href="labs/4/calculation.R" download>Calculation in R</a> · <a href="labs/4/example.R" download>Complete R script</a> · <a href="labs/4/observations.csv" download>Data</a> · <a href="labs/4/comparison.csv" download>Results</a> · <a href="labs/4/comparison.png" download>Figure</a></p>
+```
+
+```r
+set.seed(4340)
+file <- tivis.r::tivis_example_file()
+src <- hypervideoR::hv_source(file)
+h <- hypervideoR::hv_open(src, file)
+a <- hypervideoR::hv_calibration_audit(h)
+hypervideoR::hv_close(h)
+q <- a$qc
+dat <- data.frame(Field = c("Exposure", "Mode", "Context", "Threshold"),
+                  Value = c(q$exposure, q$mode, q$context, q$count_threshold))
+tab <- data.frame(Field = dat$Field, Available = as.integer(!is.na(dat$Value)),
+                  Verified = as.integer(a$provenance$calibration_verified))
+stopifnot(!any(tab$Verified), nrow(a$acquisition) == 1)
+print(tab, row.names = FALSE)
+```
+
+| Field | Available | Verified |
+| --- | ---: | ---: |
+| Exposure | 1 | 0 |
+| Mode | 1 | 0 |
+| Context | 1 | 0 |
+| Threshold | 0 | 0 |
+
+![What is recorded in the file?. The rows correspond to the preceding comparison table.](images/4.png){width=84%}
+
+The [complete R script](https://github.com/CTTIR/hyperspectral-imaging-in-r/blob/main/labs/4/example.R) includes the data preparation and plotting commands. See also [Separate recording metadata from calibration evidence · hypervideoR](https://cttir.github.io/tutorials/tutorials/spectral-imaging/hypervideor-hv-calibration-audit.html).
+
+## Exercise {#sec-ch-04-a-change-in-reference-during-acquisition-exercise}
+
+**Could a single reference reproduce the mean of the series?**
+
+The mean sample signal is 230 and the mean white reference is 450. Correction of the mean signal gives a ratio of 220/440, or 0.50. Applying this mean reference to the six observations produces ratios of approximately 0.545 and 0.455 in the two halves. Agreement of the overall mean with the expected value therefore fails to identify the spurious temporal difference.
+
+## For reviewers {#sec-ch-04-a-change-in-reference-during-acquisition-review}
+
+Can every frame be linked to the acquisition settings and the reference used to calculate the displayed value? Identify changes in the reference by their recording times. The presence of a configuration field should be distinguished from evidence that the specified calibration was applied.
