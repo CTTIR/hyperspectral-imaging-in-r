@@ -1,14 +1,16 @@
 # Hyperspectral Imaging in R
 
-Image Calibration and Spectral Prediction
+<p align="center">
+  <a href="https://cttir.github.io/hyperspectral-imaging-in-r/"><img src="images/cover-web.png" alt="Hyperspectral Imaging in R cover" width="184"></a>
+</p>
 
-<a href="https://cttir.github.io/hyperspectral-imaging-in-r/"><img src="images/cover.png" align="right" width="225" alt="Hyperspectral Imaging in R cover"></a>
+*Image Calibration and Spectral Prediction*
+
+[Read online](https://cttir.github.io/hyperspectral-imaging-in-r/) · [PDF](https://cttir.github.io/hyperspectral-imaging-in-r/hyperspectral-imaging-in-r.pdf) · [EPUB](https://cttir.github.io/hyperspectral-imaging-in-r/hyperspectral-imaging-in-r.epub) · [All CTTIR books](https://cttir.github.io/website/books/)
 
 A ratio of 0.50 increased to 0.60 between two assessments of a spectrum. The signal recorded for the specimen had remained unchanged. In this example the difference could be attributed to the white reference used in the second calculation.
 
 The HyperLoom examples follow the order of the wavelengths, the allocation of reference measurements and the separation of spectra from different specimens. In the last chapter, a series acquired under changed conditions is retained for an independent assessment of the model.
-
-[Read the book](https://cttir.github.io/hyperspectral-imaging-in-r/) · [PDF](https://cttir.github.io/hyperspectral-imaging-in-r/hyperspectral-imaging-in-r.pdf) · [EPUB](https://cttir.github.io/hyperspectral-imaging-in-r/hyperspectral-imaging-in-r.epub)
 
 ## Chapters
 

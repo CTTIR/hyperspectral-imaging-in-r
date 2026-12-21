@@ -12,7 +12,7 @@ description: "Image Calibration and Spectral Prediction. Six worked examples wit
 cover-image: "images/cover.png"
 ---
 
-# Welcome! {#sec-index .unnumbered}
+# Hyperspectral Imaging in R {#sec-index .unnumbered}
 
 <!-- page-provenance:start -->
 ::: {.page-provenance}
@@ -20,9 +20,7 @@ cover-image: "images/cover.png"
 :::
 <!-- page-provenance:end -->
 
-<a href="https://cttir.github.io/hyperspectral-imaging-in-r/"><img src="images/cover.png" width="250" align="right" alt="Hyperspectral Imaging in R cover" class="cover" /></a> Welcome to **Hyperspectral Imaging in R**.
-
-A ratio of 0.50 increased to 0.60 between two assessments of a spectrum. The signal recorded for the specimen had remained unchanged. In this example the difference could be attributed to the white reference used in the second calculation.
+<a href="https://cttir.github.io/hyperspectral-imaging-in-r/sec-resources.html" aria-label="Browse tutorials for Hyperspectral Imaging in R"><img src="images/cover-web.png" width="188" align="right" alt="Hyperspectral Imaging in R cover" class="cover" /></a> A ratio of 0.50 increased to 0.60 between two assessments of a spectrum. The signal recorded for the specimen had remained unchanged. In this example the difference could be attributed to the white reference used in the second calculation.
 
 The HyperLoom examples follow the order of the wavelengths, the allocation of reference measurements and the separation of spectra from different specimens. In the last chapter, a series acquired under changed conditions is retained for an independent assessment of the model.
 
