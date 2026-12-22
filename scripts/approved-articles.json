@@ -1,0 +1,25 @@
+{
+  "site": "https://cttir.github.io/hyperspectral-imaging-in-r/",
+  "imprint": "sec-00-impressum.html",
+  "links": [
+    "https://cttir.github.io/hyperspectral-imaging-in-r/sec-00-impressum.html",
+    "https://cttir.github.io/website/impressum/",
+    "https://cttir.github.io/website/datenschutz/",
+    "https://cttir.github.io/hyperspectral-imaging-in-r/sec-00-impressum.html#vg-wort"
+  ],
+  "articles": {},
+  "readings": [
+    "sec-ch-01-identifying-a-spectrum-in-an-image-cube.html",
+    "sec-ch-02-dark-and-white-reference-measurements.html",
+    "sec-ch-03-comparing-band-images-on-a-common-scale.html",
+    "sec-ch-04-a-change-in-reference-during-acquisition.html",
+    "sec-ch-05-separating-specimens-before-selecting-bands.html",
+    "sec-ch-06-prediction-in-an-independent-acquisition-series.html",
+    "sec-ch-07-cube-orientation.html",
+    "sec-ch-08-spectral-filter-width.html",
+    "sec-ch-09-mixture-residual-map.html",
+    "sec-ch-10-time-support-region.html",
+    "sec-ch-11-grouped-spectral-validation.html",
+    "sec-ch-12-new-series-drift.html"
+  ]
+}
