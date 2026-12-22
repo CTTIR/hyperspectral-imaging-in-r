@@ -7,7 +7,68 @@
     "https://cttir.github.io/website/datenschutz/",
     "https://cttir.github.io/hyperspectral-imaging-in-r/sec-00-impressum.html#vg-wort"
   ],
-  "articles": {},
+  "articles": {
+    "sec-ch-01-identifying-a-spectrum-in-an-image-cube.html": {
+      "characters": 2030,
+      "sha256": "811f180053f571343e5e9f339c198de4418e5c3b24214daf83e9961e4ac75619",
+      "image_sha256": "3ec2a75209b1e1a3684cd5efd4ef417fd3a24520beb9bfa570495b7d4577677b"
+    },
+    "sec-ch-02-dark-and-white-reference-measurements.html": {
+      "characters": 2157,
+      "sha256": "27c0aeea7489a24732c5cf1a36b7205d297221bf10960d05c6950ebd0436cc8b",
+      "image_sha256": "72525224912252caea4dec4625b55feebb1e9539328d4542cc2becab4343a11b"
+    },
+    "sec-ch-03-comparing-band-images-on-a-common-scale.html": {
+      "characters": 2091,
+      "sha256": "0978c22c97a150c8e620c7ac3e29754d62e9b337879657978514cb9818d36424",
+      "image_sha256": "20eaa573d25460e10853a9e9ea9b3dec9267fae9725e674c916768b4bd75bd3b"
+    },
+    "sec-ch-04-a-change-in-reference-during-acquisition.html": {
+      "characters": 2107,
+      "sha256": "445d9aab5e14cd2a42e073c90dba472af0357cc7ad805d0821d5d95ca900b2f7",
+      "image_sha256": "d049dc5b9b42b41be56e8fec489f1c92a1f85c18663297da17160ce628b82732"
+    },
+    "sec-ch-05-separating-specimens-before-selecting-bands.html": {
+      "characters": 2089,
+      "sha256": "f2399ec26b55b00a260da3d7c5d0cbaccf3510d49b2335313acb2fa0e75bfd19",
+      "image_sha256": "84beab59014530abcc8cf169a65cb3269d6df1486c7e0ed1074b024a03944851"
+    },
+    "sec-ch-06-prediction-in-an-independent-acquisition-series.html": {
+      "characters": 2508,
+      "sha256": "8cb37e725f32e47235665262710dd256495948780eda74980ad58272acee41ab",
+      "image_sha256": "97dddc0f52352fd30d439cac6ed45c49b83d3d3c8ea1594e90552489fa49f318"
+    },
+    "sec-ch-07-cube-orientation.html": {
+      "characters": 2597,
+      "sha256": "d1d7a6e9df74dbdee07a57be22af65f47868cfb50ec09ed675efc2e1225048b0",
+      "image_sha256": "dfb4a40fe2101d5b1b7cf9736fb3b71fd716d65701fbeea02f0c01e40a7e8c96"
+    },
+    "sec-ch-08-spectral-filter-width.html": {
+      "characters": 2655,
+      "sha256": "8bd51c0c170923586cb0d849d9b1fadef37179a06cc80f6020d865a9abd4ddeb",
+      "image_sha256": "2876183d0a046d2ed0f2a2f7299f80abc985b9ea767035a5bef0463536091d83"
+    },
+    "sec-ch-09-mixture-residual-map.html": {
+      "characters": 2456,
+      "sha256": "6d3dd63834cab2a20f85feb7326a64ba80f43d16eafc567571bddb553b79a8cb",
+      "image_sha256": "3687d5b9ef68d0f040c6b6cc38ab29d9a7973c345f57ab1c8f2855593ca698d6"
+    },
+    "sec-ch-10-time-support-region.html": {
+      "characters": 2576,
+      "sha256": "5f8cdf17c4578a2ff6c8b36e531d82adbe41e5638e6fd04af726702cfbfc464e",
+      "image_sha256": "a11e96667d76cd927e632b5bc976f35f67295dd19ed68758e98fdff925724ad4"
+    },
+    "sec-ch-11-grouped-spectral-validation.html": {
+      "characters": 2530,
+      "sha256": "d2a7dfa7ad087795e1bd5d59ca906174719f74f29e6a313eb157fa28e523c34d",
+      "image_sha256": "709320d93a2fe1bf868f29e7073fae34ed8b31e9538143e6dcca45801aede06c"
+    },
+    "sec-ch-12-new-series-drift.html": {
+      "characters": 2619,
+      "sha256": "f2802fb58aae8652942e2442baba279e81f2da85ab6022e5b43c7f71e8b43bb6",
+      "image_sha256": "681cab754681cf8e3a6cf35384fbe646935da36970781274819305779a7845ed"
+    }
+  },
   "readings": [
     "sec-ch-01-identifying-a-spectrum-in-an-image-cube.html",
     "sec-ch-02-dark-and-white-reference-measurements.html",
